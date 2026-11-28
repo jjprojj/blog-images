@@ -5,7 +5,9 @@
  },
  "006": {
   "tags": "frost,window,detail,dark",
-  "used": []
+  "used": [
+   2
+  ]
  },
  "007": {
   "tags": "forest,road,fog,night,dark",
@@ -57,7 +59,9 @@
  },
  "019": {
   "tags": "rain,windshield,bokeh,dark",
-  "used": []
+  "used": [
+   5
+  ]
  },
  "020": {
   "tags": "traffic,dusk,warm",
@@ -233,7 +237,9 @@
  },
  "061": {
   "tags": "parking,frost,cool",
-  "used": []
+  "used": [
+   2
+  ]
  },
  "062": {
   "tags": "sunrise,road,windshield",
@@ -265,7 +271,9 @@
  },
  "070": {
   "tags": "frost,window",
-  "used": []
+  "used": [
+   2
+  ]
  },
  "071": {
   "tags": "engine,garage",
@@ -277,7 +285,9 @@
  },
  "073": {
   "tags": "rain,window,city,cool",
-  "used": []
+  "used": [
+   5
+  ]
  },
  "074": {
   "tags": "street,cafe,day,warm",
@@ -365,7 +375,9 @@
  },
  "096": {
   "tags": "frost,windshield,hand,winter,cool",
-  "used": []
+  "used": [
+   2
+  ]
  },
  "097": {
   "tags": "child-seat,interior,family,warm",
@@ -401,7 +413,9 @@
  },
  "105": {
   "tags": "dashcam,windshield,detail",
-  "used": []
+  "used": [
+   5
+  ]
  },
  "106": {
   "tags": "rear-seat,blanket,winter,warm",
@@ -429,7 +443,9 @@
  },
  "113": {
   "tags": "mirror,frost,detail,cool",
-  "used": []
+  "used": [
+   2
+  ]
  },
  "114": {
   "tags": "snow,road,wide,winter,cool",
@@ -441,7 +457,9 @@
  },
  "116": {
   "tags": "scratch,door,detail,white",
-  "used": []
+  "used": [
+   5
+  ]
  },
  "117": {
   "tags": "clipboard,inspection,hand,warm",
@@ -529,7 +547,9 @@
  },
  "138": {
   "tags": "folder,key,desk,flatlay,bright",
-  "used": []
+  "used": [
+   5
+  ]
  },
  "139": {
   "tags": "rear-mirror,driver,morning,bright",
