@@ -69,7 +69,7 @@ def busy(im, box):
     x0, y0, x1, y1 = [v // 8 for v in box]; return ImageStat.Stat(diff.crop((x0, y0, x1, y1))).mean[0] / 255
 
 def memo(im, text, idx, sport=None, force=None):
-    d = ImageDraw.Draw(im); f = T['body'](32); maxw = spec.get('note_w', 330); maxw = maxw[idx-1] if isinstance(maxw, list) else maxw; lines = wrap(d, text, f, maxw)[:3]
+    d = ImageDraw.Draw(im); f = T['body'](32); maxw = spec.get('note_w', 330); maxw = maxw[idx-1] if isinstance(maxw, list) else maxw; lines = text.split('\n')[:3] if '\n' in text else wrap(d, text, f, maxw)[:3]
     tw = max(d.textlength(l, font=f) for l in lines); bw = int(max(tw, 200) + 60); bh = 70 + 46 * len(lines) + 20; M = 40
     corners = {'tl': (M, M), 'tr': (W - M - bw, M), 'bl': (M, H - M - bh - 40), 'br': (W - M - bw, H - M - bh - 40)}
     x, y = corners[force] if force in corners else min(corners.values(), key=lambda c: busy(im, (c[0], c[1], c[0] + bw, c[1] + bh)))
