@@ -60,15 +60,30 @@ for _n in plans:
 _c=plans[6][2]
 plans[6][2]=I(4,'<div class="mid">앞뒤 바퀴 간격은<br>레이가 <span class="b">12cm</span> 더 길어요</div>'+A_(V.wb_d(A6,B6,'캐스퍼','레이'))+'<div class="sm">선이 앞뒤 바퀴 중심 사이 간격이에요</div>').replace('4/5','4/6')
 plans[6][3]=V.tip_card(5,'바퀴가 더 바깥에 있으면<br><span class="y">실내가 넓어요</span>',V.wheels_d(A6,B6,'캐스퍼','레이'),['노란 부분이 바퀴 위치 차이예요','보통 뒷좌석 무릎 공간이 넉넉해져요'])
-def closer(q,teasers,art):
-    ts=''.join(f'<div class="sm" style="margin-top:2.4cqw">▸ {x}</div>' for x in teasers)
+def closer(q,art,big,sub):
     return C.slide('v2','<div class="top"><b>CARSSAP</b><span class="pg">7/7</span></div>'
-      f'<div class="mid" style="margin-top:3cqw">{q}</div>'+A_(art)+ts+'<div class="cta">프로필 링크에서 직접 겹쳐 보기 →</div>')
-CL={3:closer('우리 집 주차장엔<br><span class="y">어느 차</span>가 들어갈까?',['내 차와 다른 차를 직접 겹쳐 봐요','249대 크기를 한 번에 비교'],V.vs_art(A3,B3,'내 차 ?','비교할 차 ?')),
- 6:closer('내가 타는 차는<br>캐스퍼보다 <span class="y">클까?</span>',['249대 중 아무 차나 골라 겹쳐 봐요','길이·높이·바퀴 간격을 한눈에'],V.vs_art(A6,B6,'내 차 ?','비교할 차 ?')),
- 4:closer('우리 차 연비는<br><span class="y">몇 위</span>일까?',['차종별 연비와 1년 연료비 비교','하이브리드 vs 가솔린도 바로 확인'],V.vs_art(D('hyundai-avante'),D('toyota-prius'),'내 차 ?','비교할 차 ?')),
- 2:closer('다음 차 고민 중이라면<br><span class="y">크기</span>부터 보세요',['두 차를 겹쳐서 진짜 크기 차이 확인','연료비와 가격까지 한 번에'],V.vs_art(D('hyundai-casper'),D('kia-seltos'),'내 차 ?','비교할 차 ?')),
- 5:closer('다음 차 고민 중이라면<br><span class="y">크기</span>부터 보세요',['두 차를 겹쳐서 진짜 크기 차이 확인','연료비와 가격까지 한 번에'],V.vs_art(D('hyundai-avante'),D('kia-seltos'),'내 차 ?','비교할 차 ?'))}
+      f'<div class="mid" style="margin-top:3cqw">{q}</div>'+A_(art)
+      +f'<div class="mid" style="margin-top:1cqw;font-size:10cqw;color:#ffd84d;text-align:center">{big}</div><div class="sm" style="text-align:center">{sub}</div>'
+      +'<div class="cta" style="margin-top:3cqw">정답은 카쌉에서 확인 →</div>')
+G=V.BL
+def tall_d(A,B,na,nb):
+    s=800/max(A['L'],B['L']); g=int(max(A['H'],B['H'])*s)+30
+    o=V.car(70,g,A['L'],A['H'],A['wb'],A,'#2f7be0',s,.4,fill='#2f7be0',stroke=V.BL,sw=6,wincol='#0b1226',winop=.3)+V.car(70,g,B['L'],B['H'],B['wb'],B,'#ff7a3d',s,.25,fill='#ff7a3d',stroke=V.OR,sw=6,wincol='#0b1226',winop=.3)+V._g(g)
+    for col,H in ((V.BL,A['H']),(V.OR,B['H'])):
+        y=g-H*s; o+=f'<line x1="40" x2="960" y1="{y:.1f}" y2="{y:.1f}" stroke="{col}" stroke-width="5" stroke-dasharray="16 10"/>'
+    o+=t(60,g+80,54,na,V.BL)+t(940,g+80,54,nb,V.OR,'end')
+    return svg(g+110,o)
+def len2_d(S,Bg,ns,nb):
+    s=900/(2*S['L']); h=Bg['H']*s; g1=int(S['H']*s)+30; g2=g1+int(Bg['H']*s)+90
+    o=V.car(50,g1,S['L'],S['H'],S['wb'],S,'#2f7be0',s,.4,fill='#2f7be0',stroke=V.BL,sw=6,wincol='#0b1226',winop=.3)+V.car(50+S['L']*s,g1,S['L'],S['H'],S['wb'],S,'#2f7be0',s,.4,fill='#2f7be0',stroke=V.BL,sw=6,wincol='#0b1226',winop=.3)+V._g(g1)
+    o+=V.car(50,g2,Bg['L'],Bg['H'],Bg['wb'],Bg,'#ff7a3d',s,.4,fill='#ff7a3d',stroke=V.OR,sw=6,wincol='#0b1226',winop=.3)+V._g(g2)
+    o+=t(60,g2+60,50,f'{nb}',V.OR)+t(940,g1+60,50,f'{ns} 2대',V.BL,'end')
+    return svg(g2+80,o)
+CY,CA,GC,P9=D('tesla-cybertruck'),D('hyundai-casper'),D('benz-g-class'),D('porsche-911')
+LEN=closer('가장 큰 차와 가장 작은 차<br>길이 차이는 <span class="y">몇 cm?</span>',V.vs_art(CY,CA,'제일 큰 차','제일 작은 차'),'? cm','카쌉에 있는 차 중에서')
+HGT=closer('스포츠카와 G클래스<br>지붕 높이 차이는?',tall_d(GC,P9,'G클래스','911'),'? cm','같은 땅 위에 세워 보면')
+TWO=closer('경차 2대를 이어 세우면<br>가장 큰 트럭보다 <span class="y">길까?</span>',len2_d(CA,CY,'캐스퍼','사이버트럭'),'?','이어 붙인 길이 vs 트럭 길이')
+CL={3:LEN,6:HGT,4:TWO,2:HGT,5:LEN}
 for _n in plans:
     plans[_n]=[c.replace('<div class="cta">프로필 링크 · 카쌉에서 확인</div>','') for c in plans[_n]]
     plans[_n].append(CL[_n])
