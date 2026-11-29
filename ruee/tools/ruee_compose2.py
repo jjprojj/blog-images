@@ -122,15 +122,28 @@ def cover():
         d.line([W / 2 - 60, y + 14, W / 2 + 60, y + 14], fill=ACC, width=2)
         t = tag; d.text(((W - d.textlength(t, font=cjk('Medium', 28, True))) / 2, y + 36), t, font=cjk('Medium', 28, True), fill=ACC)
     else:
-        im = base; blk = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(blk)
-        bd.polygon([(0, H - 470), (W, H - 590), (W, H), (0, H)], fill=ACC + (255,)); im.paste(blk, (0, 0), blk)
-        bd = ImageDraw.Draw(im); bd.polygon([(0, H - 470), (W, H - 590), (W, H - 574), (0, H - 454)], fill=(255, 255, 255))
-        y = title_draw(im, lines, 70, H - 430, 92, (255, 255, 255), 1.15, skew=True)
-        d = ImageDraw.Draw(im); tf = cjk('Black', 30); tw = d.textlength(tag, font=tf)
-        d.rectangle([70, 60, 70 + tw + 36, 112], fill=(16, 17, 20)); d.text((88, 66), tag, font=tf, fill=(255, 255, 255))
-        d.text((70, H - 80), '옆으로 넘겨보세요  →', font=cjk('Bold', 28), fill=(255, 255, 255))
+        im = grad_bottom(base, 0.6, 250, (8, 10, 16)); d = ImageDraw.Draw(im)
+        top = Image.new('RGBA', (W, 260), (0, 0, 0, 0)); td = ImageDraw.Draw(top)
+        for yy in range(260): td.line([0, yy, W, yy], fill=(10, 12, 18, int(120 * (1 - yy / 260))))
+        im.paste(top, (0, 0), top); d = ImageDraw.Draw(im)
+        mf = cjk('Black', 74, True); t = 'R U É E'
+        d.text(((W - d.textlength(t, font=mf)) / 2, 56), t, font=mf, fill=(255, 255, 255))
+        sub = 'ACTIVE ISSUE  ·  ' + tag; sf = cjk('Bold', 24)
+        d.text(((W - d.textlength(sub, font=sf)) / 2, 150), sub, font=sf, fill=(235, 235, 230))
+        d.line([W / 2 - 40, 196, W / 2 + 40, 196], fill=ACC, width=4)
+        y = H - 470
+        d.rectangle([64, y + 6, 74, y + 6 + 2 * 124 - 12], fill=ACC)
+        fs = 92
+        while fs > 56 and max(d.textlength(l, font=T['title'](fs)) for l in lines) > W - 160: fs -= 2
+        for ln in lines:
+            d.text((100, y), ln, font=T['title'](fs), fill=(255, 255, 255)); y += 124
+        sp = spec.get('sports') or []
+        if sp:
+            chip = '  ·  '.join(sp[:5]); cf = cjk('Bold', 30)
+            d.text((100, y + 14), chip, font=cf, fill=(235, 235, 228))
+        d.text((100, H - 78), '옆으로 넘겨보세요  →', font=cjk('Medium', 28), fill=(225, 225, 220))
     mf = cjk('Bold', 30, True) if C == 'heritage' else cjk('Black', 30)
-    d = ImageDraw.Draw(im); t = 'R U É E'; d.text((W - 70 - d.textlength(t, font=mf), 62 if C != 'active' else 70), t, font=mf, fill=(250, 247, 240) if C != 'active' else (16, 17, 20)) if C not in ('street', 'heritage') else None
+    d = ImageDraw.Draw(im); t = 'R U É E'; d.text((W - 70 - d.textlength(t, font=mf), 62), t, font=mf, fill=(250, 247, 240)) if C not in ('street', 'heritage', 'active') else None
     return im
 
 def page():
