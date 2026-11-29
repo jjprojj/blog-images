@@ -1,0 +1,48 @@
+"""v2 표지: 어둡고 극적인 히어로 + 짧은 궁금증 제목 (모터위켄드·모터트렌드 스타일 참고)"""
+import sys,os
+sys.path.insert(0,os.path.dirname(__file__))
+from art import *
+import cards as C
+CSS2='''
+.v2{background:radial-gradient(90% 55% at 70% 38%,#1d3a78 0%,#0b1226 58%,#05070d 100%);color:#fff}
+.v2 .top{opacity:1;font-size:4.4cqw;letter-spacing:.2em;font-weight:700;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2.6cqw}
+.v2 .top b{letter-spacing:.3em;font-weight:900}
+.v2 .hk{font-size:15.5cqw;line-height:1.08;font-weight:900;letter-spacing:-.05em;margin-top:6cqw;text-wrap:balance}
+.v2 .hk em{font-style:normal;color:#ffd84d}
+.v2 .sb{font-size:6.2cqw;font-weight:500;opacity:.88;margin-top:3cqw}
+.v2 .art{flex:1;display:flex;align-items:center}
+.v2 .chips{display:flex;gap:2.4cqw}
+.v2 .chip{flex:1;border:1px solid rgba(255,255,255,.28);border-radius:2.6cqw;padding:2.8cqw 2cqw;text-align:center;background:rgba(255,255,255,.06)}
+.v2 .chip small{display:block;font-size:3.9cqw;opacity:.75;font-weight:500}
+.v2 .chip b{display:block;font-size:6.6cqw;font-weight:900;margin-top:.6cqw}
+.v2 .chip b.a{color:#7db3ff}.v2 .chip b.o{color:#ffa77a}.v2 .chip b.y{color:#ffd84d}
+.v2 .swipe{display:flex;justify-content:space-between;align-items:center;font-size:4.4cqw;font-weight:700;opacity:.9}
+.v2 .swipe .go{display:flex;align-items:center;gap:2cqw;font-weight:900;border-bottom:2px solid #ffd84d;padding-bottom:1cqw;font-size:4.8cqw}
+.v2 .swipe .go img{width:7cqw;height:7cqw;border-radius:1.8cqw}
+.v2 .vs{position:absolute;right:7cqw;top:47%;width:15cqw;height:15cqw;border-radius:50%;background:#ffd84d;color:#0b1226;font-weight:900;font-size:6.6cqw;display:grid;place-items:center;box-shadow:0 0 0 1.4cqw rgba(255,216,77,.25)}
+'''
+def vs_art(A,B,na,nb,ka=None):
+    s=900/max(A['L'],B['L']); hm=max(A['H'],B['H'])*s; g=int(hm)+40; H=g+90
+    lo,hi=sorted([A['L'],B['L']]); x0=50
+    o=''
+    if hi>lo: o+=f'<rect x="{x0+lo*s:.1f}" y="{g-hm-10:.1f}" width="{(hi-lo)*s:.1f}" height="{hm+10:.1f}" fill="#ffd84d" fill-opacity=".85"/>'
+    o+=car(x0,g,A['L'],A['H'],A['wb'],A,'#2f7be0',s,.4,fill='#2f7be0',stroke='#8ec0ff',sw=7,wincol='#0b1226',winop=.3)
+    o+=car(x0,g,B['L'],B['H'],B['wb'],B,'#ff7a3d',s,.12,fill='#ff7a3d',stroke='#ffb48f',sw=7,wincol='#0b1226',winop=.3)
+    o+=f'<line x1="20" x2="980" y1="{g}" y2="{g}" stroke="#6b7aa3" stroke-width="3"/>'
+    o+=f'<circle cx="80" cy="{g+52}" r="14" fill="#8ec0ff"/>'+t(106,g+66,46,na,'#8ec0ff')
+    o+=f'<circle cx="560" cy="{g+52}" r="14" fill="#ffb48f"/>'+t(586,g+66,46,nb,'#ffb48f')
+    return svg(H,o)
+def chip(lbl,val,cls): return f'<div class="chip"><small>{lbl}</small><b class="{cls}">{val}</b></div>'
+def cover_vs(A,B,na,nb,hook,sub,chips):
+    return C.slide('v2',f'<div class="top"><b>CARSSAP</b><span>크기 겹쳐 보기</span></div><div class="hk">{hook}</div><div class="sb">{sub}</div>'
+        +C.art_box(vs_art(A,B,na,nb))+'<div class="chips">'+''.join(chip(*c) for c in chips)+'</div>'
+        +f'<div class="swipe"><span>옆으로 넘겨 보세요 →</span><span class="go"><img src="{C.LOGO}" alt="">카쌉에서 확인</span></div>')
+def cover_rank(A,big,unit,hook,sub,chips):
+    s=800/A['L']; g=int(A['H']*s)+30
+    o=car(100,g,A['L'],A['H'],A['wb'],A,'#ffd84d',s,.75,fill='#ffd84d',stroke='#ffe98f',sw=7,wincol='#0b1226',winop=.3)
+    o+=f'<line x1="20" x2="980" y1="{g}" y2="{g}" stroke="#6b7aa3" stroke-width="3"/>'
+    art=svg(g+10,o)
+    bigh=f'<div style="font-size:20cqw;line-height:.95;font-weight:900;color:#ffd84d;letter-spacing:-.05em;margin-top:2cqw">{big}<small style="font-size:8cqw;color:#fff;letter-spacing:0;margin-left:2cqw">{unit}</small></div>'
+    return C.slide('v2',f'<div class="top"><b>CARSSAP</b><span>숫자로 보는 자동차</span></div><div class="hk">{hook}</div><div class="sb">{sub}</div>'+bigh
+        +C.art_box(art)
+        +f'<div class="swipe"><span>옆으로 넘겨 보세요 →</span><span class="go"><img src="{C.LOGO}" alt="">카쌉에서 확인</span></div>')
