@@ -2,7 +2,7 @@
 import json,sys
 from simplify_outlines import simp
 enc=json.load(open('outline_src/carsized2_enc.json'))
-drop={'cadillac-escalade-4g','kgm-musso-q200','kgm-musso','hyundai-santafe-dm','kia-k5-jf'}
+drop={'kgm-musso-q200','kgm-musso','hyundai-santafe-dm','kia-k5-jf'}
 o=json.load(open('outlines.json'));n=0
 for i,(h,p) in enc.items() if False else []: pass
 for i,(h,p) in enc.items():
