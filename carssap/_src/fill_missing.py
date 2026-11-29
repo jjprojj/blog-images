@@ -4,6 +4,13 @@ o=json.load(open('outlines.json'))
 C={c['id']:c for c in json.load(open('cars_snapshot.json'))['cars']}
 def poly(i,pts,wf,wr,yb=.04,wheelR=None):
     L,H=C[i]['length'],C[i]['height']
+    # pts: 앞 범퍼 아래(첫 점)~뒤 범퍼 아래(마지막 점 중 y>=.2H인 마지막 점)까지만 사용, 하단은 새로 생성
+    k=max(j for j,q in enumerate(pts) if q[0]>L*.9 and q[1]>=.2*H)
+    top=pts[:k+1]; fb=pts[0][1]; rb=top[-1][1]
+    ybm=yb*H; xf=wf*L; xr=wr*L
+    bot=[(xr+.062*L+.012*L,.30*H*0+rb*.0+ (rb+ybm)/2),(xr+.062*L,ybm),(xf-.062*L,ybm),(xf-.062*L-.012*L,(fb+ybm)/2)]
+    bot=[(L-(L-xr)*0 - .0*L, rb)]*0+[(xr+.062*L+.014*L,(rb+ybm)/2),(xr+.062*L,ybm),(xf-.062*L,ybm),(xf-.062*L-.014*L,(fb+ybm)/2)]
+    pts=top+bot
     P=[(x/L,y/H) for x,y in pts]
     k=max(range(len(P)),key=lambda j:P[j][1]);P=P[k:]+P[:k]
     o[i]={'yb':yb,'p':' '.join('%.3f,%.3f'%q for q in P),'wf':wf,'wr':wr,'src':'hand:dimensions','ar':0}
