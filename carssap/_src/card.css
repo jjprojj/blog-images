@@ -47,3 +47,6 @@
 .step i{font-style:normal;background:#ffd84d;color:#14213d;border-radius:50%;width:11cqw;height:11cqw;display:grid;place-items:center;font-weight:900;font-size:6.6cqw}
 .warn{background:rgba(255,216,77,.16);border:1px solid rgba(255,216,77,.55);border-radius:2cqw;padding:3cqw;font-size:6.2cqw;line-height:1.4;font-weight:600}
 
+
+.st em,.dk em{font-style:normal;color:var(--amber)}.st em.no,.dk em.no{color:#ff8a78}.st em.ok,.dk em.ok{color:#7fe3b0}
+.hd em.no{color:#ff8a78}

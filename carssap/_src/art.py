@@ -58,6 +58,7 @@ def legend(y,a,b,fs=64,ca=BLUE,cb=ORG,xa=70,xb=560,fill='#13203a'):
 def overlay(A,B,ka,kb,x0=70,ground=380,H=500,ls=True,names=None,fo=.2):
     s=860/max(A['L'],B['L'])
     hm=max(A['H'],B['H'])*s
+    ground=int(hm)+60; H=ground+(150 if names else 40)
     lo,hi=sorted([A['L'],B['L']])
     band=f'<rect x="{x0+lo*s:.1f}" y="{ground-hm:.1f}" width="{(hi-lo)*s:.1f}" height="{hm:.1f}" fill="{YEL}" fill-opacity=".9"/>'
     out=band+car(x0,ground,A['L'],A['H'],A['wb'],ka,BLUE,s,fo)+car(x0,ground,B['L'],B['H'],B['wb'],kb,ORG,s,fo)
