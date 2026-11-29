@@ -41,7 +41,7 @@ def rowsvg2(rows, hi=None):
     return svg(len(rows)*170+10, o)
 R = {'rk':[(1,'아반떼','21.2','hyundai-avante'),(2,'프리우스','20.9','toyota-prius'),(3,'니로','20.2','kia-niro')],
      'r4':[(4,'코나','19.8','hyundai-kona'),(4,'K5','19.8','kia-k5')]}
-av = {'id':'generic-sedan','body':'세단','length':4700,'height':1470,'wheelbase':2760}; av['L']=4700; av['H']=1470; av['wb']=2760
+av = D('kia-seltos')
 cov = car(70,360,av['L'],av['H'],av['wb'],av,'#1a1a1a',860/av['L'],.16,sw=5)+f'<line x1="40" x2="960" y1="360" y2="360" stroke="#1a1a1a" stroke-opacity=".5" stroke-width="4"/>'
 p4 = [
  S('rank', top(RK,1)+'<div class="big">하이브리드<br>연비 TOP 5</div>'+art_(svg(440,cov+t(500,440,120,'21.2','#1a1a1a','middle')))+'<div class="sm">아반떼 하이브리드, 단위 km/L</div>'),
