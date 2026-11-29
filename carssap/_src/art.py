@@ -3,16 +3,68 @@ BLUE='#2f7be0'; ORG='#ee6c3b'; NAVY='#14213d'; YEL='#ffd84d'
 import json as _j
 _S=_j.load(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'site_shapes.json'))); PROF=_S['P']; GEOM=_S['G']
 _cid=[0]
+_OUT=_j.load(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'outlines.json')))
 def _smooth(pts):
     n=len(pts); mid=lambda p,q:((p[0]+q[0])/2,(p[1]+q[1])/2)
     s=mid(pts[-1],pts[0]); d=f'M{s[0]:.1f} {s[1]:.1f}'
     for i in range(n):
         p=pts[i]; m=mid(p,pts[(i+1)%n]); d+=f' Q{p[0]:.1f} {p[1]:.1f} {m[0]:.1f} {m[1]:.1f}'
     return d+'Z'
+
+def _soft(P,n=160,k=3):
+    # 점들을 일정 간격으로 다시 찍고 이웃과 평균 내어 사진 윤곽의 잔 떨림을 없앤다
+    import math
+    Q=P+[P[0]]; seg=[math.dist(Q[i],Q[i+1]) for i in range(len(P))]; tot=sum(seg)
+    out=[];i=0;acc=0
+    for j in range(n):
+        t=j*tot/n
+        while i<len(seg)-1 and acc+seg[i]<t: acc+=seg[i]; i+=1
+        f=(t-acc)/seg[i] if seg[i] else 0
+        out.append((Q[i][0]+(Q[i+1][0]-Q[i][0])*f, Q[i][1]+(Q[i+1][1]-Q[i][1])*f))
+    sm=[]
+    for j in range(n):
+        xs=[out[(j+m)%n][0] for m in range(-k,k+1)]; ys=[out[(j+m)%n][1] for m in range(-k,k+1)]
+        sm.append((sum(xs)/len(xs),sum(ys)/len(ys)))
+    return sm
 def t(x,y,sz,txt,fill='#13203a',anchor='start',w=900,extra=''):
     return f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{w}" fill="{fill}" text-anchor="{anchor}" {extra}>{txt}</text>'
 def car(x,ground,L,H,wb,kind,col,s,fo=.28,flip=False,sw=4.5,wheels=True,fill=None,stroke=None,wincol='#fff',winop=.6):
     # kind 가 차 정보(dict)면 사이트와 같은 차별 윤곽을 쓴다
+    if isinstance(kind,dict) and kind.get('id') in _OUT:
+        import shapes2
+        c=dict(kind); c.update(length=L,height=H,wheelbase=wb)
+        prof,a,foh=shapes2.profile(c); o_=_OUT[kind['id']]; yb=o_['yb']
+        P=[tuple(map(float,q.split(','))) for q in o_['p'].split()]
+        gy=lambda yn: ground-yn*H*s
+        pts=[(x+px*L*s, gy(py)) for px,py in _soft(P)]
+        d=_smooth(pts); _cid[0]+=1; cid=f'cw{_cid[0]}'
+        fill=fill or col; stroke=stroke or col
+        def top(xn):
+            best=0
+            for (x0,y0),(x1,y1) in zip(P,P[1:]+P[:1]):
+                if x0==x1: continue
+                if min(x0,x1)<=xn<=max(x0,x1):
+                    y=y0+(y1-y0)*(xn-x0)/(x1-x0)
+                    best=max(best,y)
+            return best
+        belt=max(top(v/100) for v in range(14,24))+.012
+        xs=[v/100 for v in range(0,101) if top(v/100)>belt+.06]
+        gl=''
+        if xs:
+            x1n,x2n=xs[0]+.012,xs[-1]-.012
+            up=[(v/100,top(v/100)-.05) for v in range(int(x1n*100),int(x2n*100)+1)]
+            gp=[(x+px*L*s,gy(py)) for px,py in up]+[(x+x2n*L*s,gy(belt)),(x+x1n*L*s,gy(belt))]
+            gl='M'+' L'.join(f'{px:.1f} {py:.1f}' for px,py in gp)+'Z'
+        o=f'<defs><clipPath id="{cid}"><path d="{d}"/></clipPath></defs>'
+        o+=f'<path d="{d}" fill="{fill}" fill-opacity="{fo}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
+        if gl: o+=f'<path d="{gl}" fill="{wincol}" fill-opacity="{winop}" clip-path="url(#{cid})"/>'
+        if wheels:
+            r=a['d']/2*s
+            for cx in (x+o_['wf']*L*s, x+o_['wr']*L*s):
+                cy=ground-r
+                o+=f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#2d3340"/><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r*.5:.1f}" fill="#cdd3df"/>'
+        if flip: o=f'<g transform="translate({2*(x+L*s/2):.1f} 0) scale(-1 1)">{o}</g>'
+        return o
     if isinstance(kind,dict):
         import shapes2
         c=dict(kind); c.update(length=L,height=H,wheelbase=wb)
