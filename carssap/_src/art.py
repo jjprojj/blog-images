@@ -12,6 +12,27 @@ def _smooth(pts):
 def t(x,y,sz,txt,fill='#13203a',anchor='start',w=900,extra=''):
     return f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{w}" fill="{fill}" text-anchor="{anchor}" {extra}>{txt}</text>'
 def car(x,ground,L,H,wb,kind,col,s,fo=.28,flip=False,sw=4.5,wheels=True,fill=None,stroke=None,wincol='#fff',winop=.6):
+    # kind 가 차 정보(dict)면 사이트와 같은 차별 윤곽을 쓴다
+    if isinstance(kind,dict):
+        import shapes2
+        c=dict(kind); c.update(length=L,height=H,wheelbase=wb)
+        prof,a,foh=shapes2.profile(c); g=a['g']
+        pts=[(x+p[0]*L*s, ground-(g+p[1]*(H-g))*s) for p in prof]
+        d=_smooth(pts); _cid[0]+=1; cid=f'cw{_cid[0]}'
+        fill=fill or col; stroke=stroke or col
+        top=ground-H*s; belt=ground-(g+.62*(H-g))*s
+        gx=[q for q in a['pts'] if q[0]=='w' and q[2]>=.75]
+        x1=x+(foh+(gx[0][1]-.02)*wb)*s if gx else x+L*s*.3; x2=x+(foh+(gx[-1][1]+.02)*wb)*s if gx else x+L*s*.7
+        o=f'<defs><clipPath id="{cid}"><path d="{d}"/></clipPath></defs>'
+        o+=f'<path d="{d}" fill="{fill}" fill-opacity="{fo}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
+        o+=f'<rect x="{x1:.1f}" y="{top+H*s*.04:.1f}" width="{x2-x1:.1f}" height="{belt-top-H*s*.04:.1f}" fill="{wincol}" fill-opacity="{winop}" clip-path="url(#{cid})"/>'
+        if wheels:
+            r=a['d']/2*s
+            for cx in (x+foh*s, x+(foh+wb)*s):
+                cy=ground-r
+                o+=f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="#2d3340"/><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r*.5:.1f}" fill="#cdd3df"/>'
+        if flip: o=f'<g transform="translate({2*(x+L*s/2):.1f} 0) scale(-1 1)">{o}</g>'
+        return o
     k={'hatch':'hatch','suv':'suv','mpv':'mpv','sedan':'sedan','box':'box'}[kind]
     gm=GEOM[k]; g=gm['g']
     pts=[(x+p[0]*L*s, ground-(g+p[1]*(H-g))*s) for p in PROF[k]]
@@ -44,7 +65,7 @@ def overlay(A,B,ka,kb,x0=70,ground=380,H=500,ls=True,names=None,fo=.2):
     if names: out+=legend(ground+85,names[0],names[1])
     return svg(H,out),s
 def stack(A,B,ka,kb,names,x0=60):
-    s=700/max(A['L'],B['L']); g1=300; g2=650
+    s=700/max(A['L'],B['L']); g1=int(max(A['H'],B['H'])*s)+90; g2=g1+int(max(A['H'],B['H'])*s)+110
     lo,hi=sorted([A['L'],B['L']])
     out=f'<rect x="{x0+lo*s:.1f}" y="{g1-A["H"]*s-30:.1f}" width="{(hi-lo)*s:.1f}" height="{g2-g1+A["H"]*s+30:.1f}" fill="{YEL}" fill-opacity=".9"/>'
     out+=car(x0,g1,A['L'],A['H'],A['wb'],ka,BLUE,s,.14)+car(x0,g2,B['L'],B['H'],B['wb'],kb,ORG,s,.14)
@@ -52,7 +73,7 @@ def stack(A,B,ka,kb,names,x0=60):
     for L in (A['L'],B['L']):
         out+=f'<line x1="{x0+L*s:.1f}" x2="{x0+L*s:.1f}" y1="{g1-A["H"]*s-40:.1f}" y2="{g2+10}" stroke="#13203a" stroke-width="3" stroke-dasharray="12 8"/>'
     out+=t(x0,g1-A['H']*s-48,62,names[0],BLUE)+t(x0,g2-B['H']*s-18,62,names[1],ORG)
-    return svg(780,out,vy=-70)
+    return svg(g2+30,out,vy=0)
 def roofs(A,B,ka,kb,names):
     s=860/max(A['L'],B['L']); g=430
     out=car(70,g,A['L'],A['H'],A['wb'],ka,BLUE,s,.12)+car(70,g,B['L'],B['H'],B['wb'],kb,ORG,s,.12)

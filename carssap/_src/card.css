@@ -13,7 +13,7 @@
 .hd.xl{font-size:44cqw;line-height:.95;letter-spacing:-.06em}
 .hd.m{font-size:15.5cqw} .hd.s{font-size:11.5cqw;font-weight:700;letter-spacing:-.03em}
 .hd em{font-style:normal;color:var(--amber)}
-.dk{margin-top:3.4cqw;font-size:6.6cqw;font-weight:300;letter-spacing:.02em;opacity:.95}
+.dk{margin-top:3.4cqw;font-size:6.6cqw;font-weight:500;letter-spacing:.02em;opacity:1;text-shadow:0 1px 10px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.5)}
 .num{margin-top:5cqw;font-size:36cqw;line-height:.9;font-weight:900;letter-spacing:-.05em;color:var(--amber)}
 .num small{font-size:12cqw;letter-spacing:-.02em;color:#fff;margin-left:2cqw}
 .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw;font-size:4.6cqw;font-weight:500}
