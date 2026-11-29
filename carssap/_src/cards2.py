@@ -124,3 +124,12 @@ def city_d():
     o+=t(255,150,64,'시내·정체','#0b1226','middle')+t(255,260,84,'유리해요','#0b1226','middle')+t(255,380,120,'✓','#0b1226','middle')
     o+=t(745,150,64,'고속 장거리','#e8eefc','middle')+t(745,260,84,'차이 줄어요','#e8eefc','middle')
     return svg(480,o)
+
+def wheels_d(A,B,na,nb,x0=60):
+    s=860/max(A['L'],B['L']); g=int(max(A['H'],B['H'])*s)+30
+    o=car(x0,g,A['L'],A['H'],A['wb'],A,'#2f7be0',s,.4,fill='#2f7be0',stroke=BL,sw=6,wincol='#0b1226',winop=.3)+car(x0,g,B['L'],B['H'],B['wb'],B,'#ff7a3d',s,.3,fill='#ff7a3d',stroke=OR,sw=6,wincol='#0b1226',winop=.3)+_g(g)
+    for k in ('wf','wr'):
+        xa=x0+A['L']*s*_O[A['id']][k]; xb=x0+B['L']*s*_O[B['id']][k]
+        lo,hi=sorted([xa,xb]); o+=f'<rect x="{lo:.1f}" y="{g-A["H"]*s*.55:.1f}" width="{max(hi-lo,6):.1f}" height="{A["H"]*s*.55+60:.1f}" fill="#ffd84d" fill-opacity=".9"/>'
+    o+=t(60,g+120,54,na,BL)+t(940,g+120,54,nb,OR,'end')
+    return svg(g+150,o)

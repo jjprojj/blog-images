@@ -16,6 +16,7 @@ def cmp_(n,A,B,na,nb,t2,t3,t4,t5):
      I(4,f'<div class="mid">{t4[0]}</div>'+A_(V.bars_d(*t4[2]))+f'<div class="sm">{t4[1]}</div>'),
      I(5,f'<div class="mid">{t5[0]}</div>'+A_(V.bars_d(*t5[2]))+f'<div class="sm">{t5[1]}</div>',True)]
 plans={}
+WB=True
 A,B=D('hyundai-avante'),D('kia-seltos')
 plans[3]=cmp_(3,A,B,'아반떼','셀토스',
  ('길이는 아반떼가<br><span class="a">33.5cm</span> 더 길어요','노란 부분이 길이 차이예요'),
@@ -26,7 +27,7 @@ A,B=D('hyundai-casper'),D('kia-ray')
 plans[6]=cmp_(6,A,B,'캐스퍼','레이',
  ('길이는<br><span class="y">똑같아요</span>','둘 다 3,595mm예요'),
  ('높이는 레이가<br><span class="b">12.5cm</span> 더 높아요','점선이 지붕 높이예요'),
- ('앞뒤 바퀴 간격은<br>레이가 <span class="b">12cm</span> 더 길어요','단위는 mm예요',(2400,2520,'2,400','2,520','캐스퍼','레이')),
+ ('앞뒤 바퀴 간격은<br>레이가 <span class="b">12cm</span> 더 길어요','x',(2400,2520,'2,400','2,520','캐스퍼','레이')),
  ('1년 연료비는<br><span class="b">20만 원</span> 차이','연 15,000km, 휘발유 1,700원/L 기준',(178,198,'178만','198만','캐스퍼','레이')))
 R1=[(1,'아반떼','21.2','hyundai-avante'),(2,'프리우스','20.9','toyota-prius'),(3,'니로','20.2','kia-niro')]
 R2=[(4,'코나','19.8','hyundai-kona'),(4,'K5','19.8','kia-k5')]
@@ -56,6 +57,9 @@ ins(2,1,V.steps2(P+'070.jpg',0,'TIP · 더 빨리 걷어내려면','<em>에어�
 ins(5,3,V.steps2(P+'020.jpg',0,'TIP · 잊기 쉬운 것','<em>블랙박스</em> 영상',['사고 영상은 <em>바로 백업</em>해요','메모리카드를 계속 쓰면 <em>덮어써져요</em>','영상은 <em>보험 접수</em> 때 도움이 돼요'],'차종마다 달라요. 사용설명서 확인').replace('0/5','0/6'))
 for _n in plans:
     plans[_n]=[re.sub(r'>(\d)/[56]<',lambda m,i=i:f'>{i+2}/6<',c) for i,c in enumerate(plans[_n])]
+_c=plans[6][2]
+plans[6][2]=I(4,'<div class="mid">앞뒤 바퀴 간격은<br>레이가 <span class="b">12cm</span> 더 길어요</div>'+A_(V.wb_d(A6,B6,'캐스퍼','레이'))+'<div class="sm">선이 앞뒤 바퀴 중심 사이 간격이에요</div>').replace('4/5','4/6')
+plans[6][3]=V.tip_card(5,'바퀴가 더 바깥에 있으면<br><span class="y">실내가 넓어요</span>',V.wheels_d(A6,B6,'캐스퍼','레이'),['노란 부분이 바퀴 위치 차이예요','보통 뒷좌석 무릎 공간이 넉넉해져요'])
 cov={3:1,6:2,4:3,2:4,5:5}
 for n,cs in plans.items():
     d=os.path.join(OUT,str(n)); C.render(cs,d+'_t')
