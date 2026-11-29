@@ -39,9 +39,10 @@ def car(x,ground,L,H,wb,kind,col,s,fo=.28,flip=False,sw=4.5,wheels=True,fill=Non
         pts=[(x+px*L*s, gy(py)) for px,py in _soft(P)]
         d=_smooth(pts); _cid[0]+=1; cid=f'cw{_cid[0]}'
         fill=fill or col; stroke=stroke or col
+        PS=_soft(P)
         def top(xn):
             best=0
-            for (x0,y0),(x1,y1) in zip(P,P[1:]+P[:1]):
+            for (x0,y0),(x1,y1) in zip(PS,PS[1:]+PS[:1]):
                 if x0==x1: continue
                 if min(x0,x1)<=xn<=max(x0,x1):
                     y=y0+(y1-y0)*(xn-x0)/(x1-x0)
@@ -52,8 +53,17 @@ def car(x,ground,L,H,wb,kind,col,s,fo=.28,flip=False,sw=4.5,wheels=True,fill=Non
         gl=''
         if xs:
             x1n,x2n=xs[0]+.012,xs[-1]-.012
-            up=[(v/100,top(v/100)-.05) for v in range(int(x1n*100),int(x2n*100)+1)]
-            gp=[(x+px*L*s,gy(py)) for px,py in up]+[(x+x2n*L*s,gy(belt)),(x+x1n*L*s,gy(belt))]
+            x2n-=.02
+            raw=[top(v/100)-.05 for v in range(int(x1n*100),int(x2n*100)+1)]
+            n=len(raw); k=4; sm=[]
+            for i in range(n):
+                w=raw[max(0,i-k):i+k+1]; sm.append(sum(w)/len(w))
+            sm[0]=min(sm[0],raw[0]); 
+            up=[((int(x1n*100)+i)/100,sm[i]) for i in range(n)]
+            gp=[(x+px*L*s,gy(py)) for px,py in up]
+            # 뒷유리는 매끈한 비스듬한 기둥으로 마무리
+            xe=up[-1][0]
+            gp+=[(x+(xe+.015)*L*s,gy(belt+.03)),(x+(x1n-.01)*L*s,gy(belt))]
             gl='M'+' L'.join(f'{px:.1f} {py:.1f}' for px,py in gp)+'Z'
         o=f'<defs><clipPath id="{cid}"><path d="{d}"/></clipPath></defs>'
         o+=f'<path d="{d}" fill="{fill}" fill-opacity="{fo}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
