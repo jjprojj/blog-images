@@ -50,24 +50,19 @@ def car(x,ground,L,H,wb,kind,col,s,fo=.28,flip=False,sw=4.5,wheels=True,fill=Non
             return best
         belt=max(top(v/100) for v in range(14,24))+.012
         xs=[v/100 for v in range(0,101) if top(v/100)>belt+.06]
-        gl=''
+        gl='';glm=None
         if xs:
             x1n,x2n=xs[0]+.012,xs[-1]-.012
-            x2n-=.02
-            raw=[top(v/100)-.05 for v in range(int(x1n*100),int(x2n*100)+1)]
-            n=len(raw); k=4; sm=[]
-            for i in range(n):
-                w=raw[max(0,i-k):i+k+1]; sm.append(sum(w)/len(w))
-            sm[0]=min(sm[0],raw[0]); 
-            up=[((int(x1n*100)+i)/100,sm[i]) for i in range(n)]
-            gp=[(x+px*L*s,gy(py)) for px,py in up]
-            # 뒷유리는 매끈한 비스듬한 기둥으로 마무리
-            xe=up[-1][0]
-            gp+=[(x+(xe+.015)*L*s,gy(belt+.03)),(x+(x1n-.01)*L*s,gy(belt))]
-            gl='M'+' L'.join(f'{px:.1f} {py:.1f}' for px,py in gp)+'Z'
+            ins=max(3.0,.05*H*s*.9)  # 몸통 윤곽에서 일정 간격 안쪽으로
+            topy=gy(1.2); by=gy(belt)
+            xa=x+(x1n-.01)*L*s; xb=x+(x2n-.03)*L*s; xc=x+(x2n+.01)*L*s
+            gl=f'M{xa:.1f} {by:.1f} L{xa+.03*L*s:.1f} {topy:.1f} L{xb:.1f} {topy:.1f} L{xc:.1f} {by:.1f}Z'
+            glm=(cid,ins)
         o=f'<defs><clipPath id="{cid}"><path d="{d}"/></clipPath></defs>'
         o+=f'<path d="{d}" fill="{fill}" fill-opacity="{fo}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"/>'
-        if gl: o+=f'<path d="{gl}" fill="{wincol}" fill-opacity="{winop}" clip-path="url(#{cid})"/>'
+        if gl:
+            o=o.replace('</clipPath></defs>',f'</clipPath><mask id="{cid}m" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="20000" height="20000"><path d="{gl}" fill="#fff"/><path d="{d}" fill="none" stroke="#000" stroke-width="{2*glm[1]:.1f}"/></mask></defs>',1)
+            o+=f'<path d="{gl}" fill="{wincol}" fill-opacity="{winop}" clip-path="url(#{cid})" mask="url(#{cid}m)"/>'
         if wheels:
             r=a['d']/2*s
             for cx in (x+o_['wf']*L*s, x+o_['wr']*L*s):
