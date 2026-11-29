@@ -3,7 +3,7 @@ sys.path.insert(0,os.path.dirname(__file__))
 from art import *
 import cards as C, cards2 as V
 OUT=sys.argv[1]
-cars={c['id']:c for c in json.load(open('/tmp/claude-0/-home-claude/3652d4d0-4560-5f07-94a5-712e177f3ee5/scratchpad/shape/cars_min.json'))}
+cars={c['id']:c for c in json.load(open(''+os.path.join(os.path.dirname(os.path.abspath(__file__)),'cars_min.json')+''))}
 def D(i):
     c=dict(cars[i]);c['L']=c['length'];c['H']=c['height'];c['wb']=c['wheelbase'];return c
 P='../photos/'
