@@ -52,3 +52,46 @@ def photo2(photo,label,kick,hd,sub,foot,cta=True):
     return (f'<div class="c2" style="background-image:url(\'{C.b64jpg(photo)}\')"><div class="sh"></div><div class="in">'
             f'<div class="mast"><b>CARSSAP</b><span>{label}</span></div><div class="kick">{kick}</div><div class="hd">{hd}</div>'
             f'<div class="sub">{sub}</div><div class="ft"><span>{foot}</span>{go}</div></div></div>')
+
+# ---- 안쪽 카드용 어두운 그림 ----
+BL,OR='#8ec0ff','#ffb48f'
+def _g(g,w=1000): return f'<line x1="30" x2="{w-30}" y1="{g}" y2="{g}" stroke="#6b7aa3" stroke-width="3"/>'
+def stack_d(A,B,na,nb,x0=60):
+    s=700/max(A['L'],B['L']); h=max(A['H'],B['H'])*s; g1=int(h)+90; g2=g1+int(h)+110
+    lo,hi=sorted([A['L'],B['L']])
+    o=''
+    if hi>lo: o+=f'<rect x="{x0+lo*s:.1f}" y="{g1-A["H"]*s-30:.1f}" width="{(hi-lo)*s:.1f}" height="{g2-g1+A["H"]*s+30:.1f}" fill="#ffd84d" fill-opacity=".9"/>'
+    o+=car(x0,g1,A['L'],A['H'],A['wb'],A,'#2f7be0',s,.45,fill='#2f7be0',stroke=BL,sw=6,wincol='#0b1226',winop=.3)
+    o+=car(x0,g2,B['L'],B['H'],B['wb'],B,'#ff7a3d',s,.45,fill='#ff7a3d',stroke=OR,sw=6,wincol='#0b1226',winop=.3)
+    o+=_g(g1)+_g(g2)
+    for L in (A['L'],B['L']): o+=f'<line x1="{x0+L*s:.1f}" x2="{x0+L*s:.1f}" y1="{g1-A["H"]*s-40:.1f}" y2="{g2+10}" stroke="#fff" stroke-width="3" stroke-dasharray="12 8"/>'
+    o+=t(x0,g1-A['H']*s-48,60,na,BL)+t(x0,g2-B['H']*s-18,60,nb,OR)
+    return svg(g2+30,o)
+def roofs_d(A,B,na,nb):
+    s=860/max(A['L'],B['L']); g=430
+    o=car(70,g,A['L'],A['H'],A['wb'],A,'#2f7be0',s,.4,fill='#2f7be0',stroke=BL,sw=6,wincol='#0b1226',winop=.3)+car(70,g,B['L'],B['H'],B['wb'],B,'#ff7a3d',s,.25,fill='#ff7a3d',stroke=OR,sw=6,wincol='#0b1226',winop=.3)
+    for c,H in ((BL,A['H']),(OR,B['H'])):
+        y=g-H*s; o+=f'<line x1="40" x2="960" y1="{y:.1f}" y2="{y:.1f}" stroke="{c}" stroke-width="5" stroke-dasharray="16 10"/>'
+    o+=_g(g)+f'<circle cx="80" cy="{g+70}" r="14" fill="{BL}"/>'+t(106,g+86,48,f'{na} {A["H"]:,}',BL)+f'<circle cx="540" cy="{g+70}" r="14" fill="{OR}"/>'+t(566,g+86,48,f'{nb} {B["H"]:,}',OR)
+    return svg(540,o)
+def bars_d(ha,hb,ta,tb,na,nb,ca=BL,cb=OR):
+    base,top_=520,120; sc=(base-top_-110)/max(ha,hb)
+    o=f'<line x1="60" x2="940" y1="{base}" y2="{base}" stroke="#6b7aa3" stroke-width="4"/>'
+    for x,hv,c,tx,nm in ((160,ha,ca,ta,na),(560,hb,cb,tb,nb)):
+        h=hv*sc; o+=f'<rect x="{x}" y="{base-h:.1f}" width="280" height="{h:.1f}" rx="16" fill="{c}"/>'+t(x+140,base-h-22,84,tx,c,'middle')+t(x+140,base+66,58,nm,'#e8eefc','middle')
+    return svg(640,o)
+def rows_d(rows,D):
+    o=''
+    for i,(rk,nm,v,cid) in enumerate(rows):
+        c=D(cid); y=i*170+10
+        o+=f'<circle cx="64" cy="{y+80}" r="36" fill="#ffd84d"/>'+t(64,y+96,42,rk,'#0b1226','middle')
+        o+=car(105,y+135,c['L'],c['H'],c['wb'],c,'#2f7be0',.058,.5,fill='#2f7be0',stroke=BL,sw=3,wincol='#0b1226',winop=.3)
+        o+=t(395,y+98,58,nm,'#fff')+t(975,y+102,84,v,'#ffd84d','end')
+    return svg(len(rows)*170+10,o)
+def inner(pg,body,cta=False):
+    return C.slide('v2',f'<div class="top"><b>CARSSAP</b><span class="pg">{pg}/5</span></div>'+body+('<div class="cta">프로필 링크 · 카쌉에서 확인</div>' if cta else ''))
+def steps2(photo,pg,kick,hd,steps,note='차종마다 달라요. 사용설명서 확인'):
+    st=''.join(f'<div class="st"><i>{i+1}</i><span>{s}</span></div>' for i,s in enumerate(steps))
+    return (f'<div class="c2" style="background-image:url(\'{C.b64jpg(photo)}\')"><div class="sh shd"></div><div class="in">'
+            f'<div class="mast"><b>CARSSAP</b><span>{pg}/5</span></div><div class="kick">{kick}</div><div class="hd s">{hd}</div>'
+            f'<div class="panel2">{st}</div><div class="ft" style="margin-top:auto"><span>{note}</span></div></div></div>')
