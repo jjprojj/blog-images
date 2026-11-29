@@ -60,11 +60,24 @@ for _n in plans:
 _c=plans[6][2]
 plans[6][2]=I(4,'<div class="mid">앞뒤 바퀴 간격은<br>레이가 <span class="b">12cm</span> 더 길어요</div>'+A_(V.wb_d(A6,B6,'캐스퍼','레이'))+'<div class="sm">선이 앞뒤 바퀴 중심 사이 간격이에요</div>').replace('4/5','4/6')
 plans[6][3]=V.tip_card(5,'바퀴가 더 바깥에 있으면<br><span class="y">실내가 넓어요</span>',V.wheels_d(A6,B6,'캐스퍼','레이'),['노란 부분이 바퀴 위치 차이예요','보통 뒷좌석 무릎 공간이 넉넉해져요'])
+def closer(q,teasers,art):
+    ts=''.join(f'<div class="sm" style="margin-top:2.4cqw">▸ {x}</div>' for x in teasers)
+    return C.slide('v2','<div class="top"><b>CARSSAP</b><span class="pg">7/7</span></div>'
+      f'<div class="mid" style="margin-top:3cqw">{q}</div>'+A_(art)+ts+'<div class="cta">프로필 링크에서 직접 겹쳐 보기 →</div>')
+CL={3:closer('우리 집 주차장엔<br><span class="y">어느 차</span>가 들어갈까?',['내 차와 다른 차를 직접 겹쳐 봐요','249대 크기를 한 번에 비교'],V.vs_art(A3,B3,'내 차 ?','비교할 차 ?')),
+ 6:closer('내가 타는 차는<br>캐스퍼보다 <span class="y">클까?</span>',['249대 중 아무 차나 골라 겹쳐 봐요','길이·높이·바퀴 간격을 한눈에'],V.vs_art(A6,B6,'내 차 ?','비교할 차 ?')),
+ 4:closer('우리 차 연비는<br><span class="y">몇 위</span>일까?',['차종별 연비와 1년 연료비 비교','하이브리드 vs 가솔린도 바로 확인'],V.vs_art(D('hyundai-avante'),D('toyota-prius'),'내 차 ?','비교할 차 ?')),
+ 2:closer('다음 차 고민 중이라면<br><span class="y">크기</span>부터 보세요',['두 차를 겹쳐서 진짜 크기 차이 확인','연료비와 가격까지 한 번에'],V.vs_art(D('hyundai-casper'),D('kia-seltos'),'내 차 ?','비교할 차 ?')),
+ 5:closer('다음 차 고민 중이라면<br><span class="y">크기</span>부터 보세요',['두 차를 겹쳐서 진짜 크기 차이 확인','연료비와 가격까지 한 번에'],V.vs_art(D('hyundai-avante'),D('kia-seltos'),'내 차 ?','비교할 차 ?'))}
+for _n in plans:
+    plans[_n]=[c.replace('<div class="cta">프로필 링크 · 카쌉에서 확인</div>','') for c in plans[_n]]
+    plans[_n].append(CL[_n])
+    plans[_n]=[re.sub(r'>(\d)/[567]<',lambda m:f'>{m.group(1)}/7<',c) for c in plans[_n]]
 cov={3:1,6:2,4:3,2:4,5:5}
 for n,cs in plans.items():
     d=os.path.join(OUT,str(n)); C.render(cs,d+'_t')
     os.makedirs(d,exist_ok=True)
     shutil.copy(f'/tmp/v2/0{cov[n]}.jpg',d+'/01.jpg')
-    for k in range(5): shutil.move(f'{d}_t/0{k+1}.jpg',f'{d}/0{k+2}.jpg')
+    for k in range(6): shutil.move(f'{d}_t/0{k+1}.jpg',f'{d}/0{k+2}.jpg')
     shutil.rmtree(d+'_t')
 print('ok')
