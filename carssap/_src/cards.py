@@ -55,9 +55,9 @@ def render(cards, outdir, width=1080):
         b = p.chromium.launch()
         pg = b.new_page(viewport={'width': width, 'height': 1400})
         for i, c in enumerate(cards, 1):
-            pg.set_content(f'<meta charset="utf-8"><style>{CSS}body{{margin:0;font-family:var(--font)}}.card,.slide{{width:{width}px;border-radius:0!important;box-shadow:none!important}}</style><body>{c}</body>')
+            pg.set_content(f'<meta charset="utf-8"><style>{CSS}body{{margin:0;font-family:var(--font)}}.card,.slide,.c2{{width:{width}px;border-radius:0!important;box-shadow:none!important}}</style><body>{c}</body>')
             pg.wait_for_timeout(250)
-            el = pg.query_selector('.card,.slide')
+            el = pg.query_selector('.card,.slide,.c2')
             png = el.screenshot(type='png')
             im = Image.open(io.BytesIO(png)).convert('RGB')
             if im.size != (1080, 1350): im = im.resize((1080, 1350), Image.LANCZOS)

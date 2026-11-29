@@ -35,7 +35,7 @@ def vs_art(A,B,na,nb,ka=None):
 def chip(lbl,val,cls): return f'<div class="chip"><small>{lbl}</small><b class="{cls}">{val}</b></div>'
 def cover_vs(A,B,na,nb,hook,sub,chips):
     return C.slide('v2',f'<div class="top"><b>CARSSAP</b><span>크기 겹쳐 보기</span></div><div class="hk">{hook}</div><div class="sb">{sub}</div>'
-        +C.art_box(vs_art(A,B,na,nb))+'<div class="chips">'+''.join(chip(*c) for c in chips)+'</div>'
+        +C.art_box(vs_art(A,B,na,nb))+('<div class="chips">'+''.join(chip(*c) for c in chips)+'</div>' if chips else '')
         +f'<div class="swipe"><span>옆으로 넘겨 보세요 →</span><span class="go"><img src="{C.LOGO}" alt="">카쌉에서 확인</span></div>')
 def cover_rank(A,big,unit,hook,sub,chips):
     s=800/A['L']; g=int(A['H']*s)+30
@@ -46,3 +46,9 @@ def cover_rank(A,big,unit,hook,sub,chips):
     return C.slide('v2',f'<div class="top"><b>CARSSAP</b><span>숫자로 보는 자동차</span></div><div class="hk">{hook}</div><div class="sb">{sub}</div>'+bigh
         +C.art_box(art)
         +f'<div class="swipe"><span>옆으로 넘겨 보세요 →</span><span class="go"><img src="{C.LOGO}" alt="">카쌉에서 확인</span></div>')
+
+def photo2(photo,label,kick,hd,sub,foot,cta=True):
+    go=f'<span class="go"><img src="{C.LOGO}" alt="">카쌉에서 확인</span>' if cta else ''
+    return (f'<div class="c2" style="background-image:url(\'{C.b64jpg(photo)}\')"><div class="sh"></div><div class="in">'
+            f'<div class="mast"><b>CARSSAP</b><span>{label}</span></div><div class="kick">{kick}</div><div class="hd">{hd}</div>'
+            f'<div class="sub">{sub}</div><div class="ft"><span>{foot}</span>{go}</div></div></div>')
