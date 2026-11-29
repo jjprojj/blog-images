@@ -18,11 +18,11 @@ hexrgb = lambda h: tuple(int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
 THEMES = {
  'daily': dict(name='DAILY', bg='#F3EEE4', ink='#1F1B17', sub='#7A6F63', acc='#B5573A', line='#D6CCBB', title=lambda s: ttf('GowunBatang-Bold.ttf', s), body=lambda s: cjk('Medium', s)),
  'street': dict(name='STREET', bg='#0E0E0E', ink='#F5F5F0', sub='#9A9A94', acc='#C6F432', line='#333333', title=lambda s: ttf('BlackHanSans-Regular.ttf', s), body=lambda s: cjk('Bold', s)),
- 'heritage': dict(name='HERITAGE', bg='#14161F', ink='#F1EBDD', sub='#A89F8A', acc='#B89B5E', line='#4A4535', title=lambda s: ttf('SongMyung-Regular.ttf', s), body=lambda s: cjk('Medium', s, True)),
+ 'heritage': dict(name='HERITAGE', bg='#1E3354', ink='#F6F1E4', sub='#B7C3D8', acc='#E8C55A', line='#3B5379', title=lambda s: ttf('GowunBatang-Bold.ttf', s), body=lambda s: cjk('Bold', s)),
  'active': dict(name='ACTIVE', bg='#F4F4EF', ink='#101114', sub='#6B6E75', acc=spec.get('accent', '#1F4FFF'), line='#D0D2D6', title=lambda s: cjk('Black', s), body=lambda s: cjk('Bold', s)),
 }
 T = THEMES[C]; BG, INK, SUB, ACC, LINE = [hexrgb(T[k]) for k in ('bg', 'ink', 'sub', 'acc', 'line')]
-on_acc = (14, 14, 14) if C in ('street', 'heritage') else (255, 255, 255)
+on_acc = (14, 14, 14) if C == 'street' else ((30, 51, 84) if C == 'heritage' else (255, 255, 255))
 fit = lambda p: Image.open(p).convert('RGB').resize((W, H), Image.LANCZOS)
 imgs = [fit(p) for p in spec['images']]
 _c = Image.open(spec['images'][0]).convert('RGB'); _w, _h = _c.size
@@ -60,8 +60,8 @@ def pill(im, n):  # 하단 중앙: 컨셉 이름 + 장 번호
     x = (W - w) / 2 - 22; y = H - 62
     if C == 'active':
         d.rectangle([x, y, x + w + 44, y + 40], fill=(16, 17, 20)); d.rectangle([x, y, x + 8, y + 40], fill=ACC); d.text((x + 26, y + 6), t, font=f, fill=(255, 255, 255)); return
-    d.rounded_rectangle([x, y, x + w + 44, y + 40], radius=20, fill=ACC if C in ('street', 'active') else (INK if C == 'daily' else BG), outline=ACC if C == 'heritage' else None, width=2)
-    d.text((x + 22, y + 6), t, font=f, fill=on_acc if C in ('street', 'active') else (BG if C == 'daily' else ACC))
+    d.rounded_rectangle([x, y, x + w + 44, y + 40], radius=20, fill=ACC if C in ('street', 'active', 'heritage') else (INK if C == 'daily' else BG))
+    d.text((x + 22, y + 6), t, font=f, fill=on_acc if C in ('street', 'active', 'heritage') else (BG if C == 'daily' else ACC))
 
 def busy(im, box):
     sm = im.resize((W // 8, H // 8)).filter(ImageFilter.GaussianBlur(1))
@@ -80,14 +80,14 @@ def memo(im, text, idx, sport=None, force=None):
     elif C == 'street':
         cd.rectangle([20, 20, bw + 20, bh + 20], fill=(12, 12, 12)); cd.rectangle([20, 20, bw + 20, 30], fill=ACC); tc, nc = ACC, (245, 245, 240)
     elif C == 'heritage':
-        cd.rectangle([20, 20, bw + 20, bh + 20], fill=(241, 235, 221)); cd.rectangle([28, 28, bw + 12, bh + 12], outline=ACC, width=2); tc, nc = (30, 28, 24), (150, 120, 60)
+        cd.rectangle([20, 20, bw + 20, bh + 20], fill=(250, 248, 240)); cd.rectangle([20, 20, bw + 20, 30], fill=ACC); tc, nc = (30, 51, 84), (150, 120, 40)
     else:
         cd.rectangle([20, 20, bw + 20, bh + 20], fill=(250, 250, 246)); cd.rectangle([20, 20, bw + 20, 30], fill=ACC); tc, nc = (16, 17, 20), ACC
     label = (sport or f'{idx:02d}') if C == 'active' else f'{idx:02d}'
     cd.text((50, 40), label, font=cjk('Black', 22), fill=nc)
     yy = 80
     for l in lines: cd.text((50, yy), l, font=f, fill=tc); yy += 46
-    rot = {'street': 2.2, 'daily': 0, 'heritage': 0, 'active': 0}[C]
+    rot = {'street': 2.2, 'daily': 0, 'heritage': -1.6, 'active': 0}[C]
     if rot: card = card.rotate(rot, resample=Image.BICUBIC, expand=True)
     im.paste(card, (x - 20, y - 20), card); return im
 
@@ -115,14 +115,14 @@ def cover():
         st = st.rotate(8, expand=True, resample=Image.BICUBIC); im.paste(st, (W - 340, 50), st)
         d.text((64, H - 70), '옆으로 넘겨보세요  →', font=cjk('Medium', 28), fill=(220, 220, 214))
     elif C == 'heritage':
-        im = grad_bottom(base, 0.5, 210, (14, 16, 24)); d = ImageDraw.Draw(im)
-        d.rectangle([34, 34, W - 34, H - 34], outline=ACC, width=3); d.rectangle([48, 48, W - 48, H - 48], outline=ACC, width=1)
-        y = H - 400
+        im = grad_bottom(base, 0.46, 235, (22, 38, 66)); d = ImageDraw.Draw(im)
+        st = Image.new('RGBA', (460, 70), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rectangle([0, 0, 459, 69], fill=(250, 248, 240)); sd.text((22, 10), 'The Old Money Edit', font=ttf('PlayfairBI.ttf', 40), fill=(30, 51, 84))
+        st = st.rotate(-3, expand=True, resample=Image.BICUBIC); im.paste(st, (52, 56), st); d = ImageDraw.Draw(im)
+        y = H - 430
         for ln in lines:
-            w = d.textlength(ln, font=T['title'](88)); d.text(((W - w) / 2, y), ln, font=T['title'](88), fill=INK); y += 112
-        d.line([W / 2 - 60, y + 14, W / 2 + 60, y + 14], fill=ACC, width=2)
-        t = 'H E R I T A G E'  # 2026-11-29: 상단 라벨을 빼고 하단에 영어로
-        d.text(((W - d.textlength(t, font=cjk('Medium', 28, True))) / 2, y + 36), t, font=cjk('Medium', 28, True), fill=ACC)
+            d.text((64, y), ln, font=T['title'](84), fill=INK); y += 108
+        d.rectangle([64, y + 18, 64 + 90, y + 24], fill=ACC)
+        d.text((64, y + 44), 'HERITAGE  ·  RALPH · BARBOUR · BROOKS', font=ttf('PlayfairB.ttf', 26), fill=ACC)
     else:
         im = grad_bottom(base, 0.6, 250, (8, 10, 16)); d = ImageDraw.Draw(im)
         top = Image.new('RGBA', (W, 260), (0, 0, 0, 0)); td = ImageDraw.Draw(top)
