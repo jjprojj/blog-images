@@ -95,3 +95,32 @@ def steps2(photo,pg,kick,hd,steps,note='차종마다 달라요. 사용설명서 
     return (f'<div class="c2" style="background-image:url(\'{C.b64jpg(photo)}\')"><div class="sh shd"></div><div class="in">'
             f'<div class="mast"><b>CARSSAP</b><span>{pg}/5</span></div><div class="kick">{kick}</div><div class="hd s">{hd}</div>'
             f'<div class="panel2">{st}</div><div class="ft" style="margin-top:auto"><span>{note}</span></div></div></div>')
+
+# ---- TIP 카드 ----
+def tip_card(pg,title,body_svg,lines,note=''):
+    ls=''.join(f'<div class="sm" style="margin-top:2.2cqw">{x}</div>' for x in lines)
+    return C.slide('v2',f'<div class="top"><b>CARSSAP</b><span class="pg">{pg}/6</span></div>'
+      f'<div style="display:inline-block;background:#ffd84d;color:#0b1226;font-weight:900;font-size:5cqw;padding:.8cqw 3.2cqw;border-radius:6cqw;margin-top:2cqw;align-self:flex-start">TIP</div>'
+      f'<div class="mid" style="margin-top:2.5cqw">{title}</div>'+(C.art_box(body_svg) if body_svg else '')+ls)
+def wb_d(A,B,na,nb,x0=60):
+    s=860/max(A['L'],B['L']); g=int(max(A['H'],B['H'])*s)+30
+    o=car(x0,g,A['L'],A['H'],A['wb'],A,'#2f7be0',s,.4,fill='#2f7be0',stroke=BL,sw=6,wincol='#0b1226',winop=.3)+car(x0,g,B['L'],B['H'],B['wb'],B,'#ff7a3d',s,.3,fill='#ff7a3d',stroke=OR,sw=6,wincol='#0b1226',winop=.3)+_g(g)
+    for c,col,dy in ((A,BL,48),(B,OR,92)):
+        w=_O[c['id']]; xf=x0+c['L']*s*w['wf']; xr=x0+c['L']*s*w['wr']; y=g+dy
+        o+=f'<line x1="{xf:.1f}" x2="{xr:.1f}" y1="{y}" y2="{y}" stroke="{col}" stroke-width="8"/>'
+        for x in (xf,xr): o+=f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{g+8}" y2="{y}" stroke="{col}" stroke-width="3" stroke-dasharray="6 6"/>'
+    o+=t(60,g+170,54,f'{na} {A["wb"]:,}mm',BL)+t(940,g+170,54,f'{nb} {B["wb"]:,}mm',OR,'end')
+    return svg(g+185,o)
+def park_d(A,B,na,nb,limit=1550):
+    s=820/max(A['L'],B['L'])/1.0; g=int(1700*s)+60
+    o=car(60,g,A['L'],A['H'],A['wb'],A,'#2f7be0',s,.4,fill='#2f7be0',stroke=BL,sw=6,wincol='#0b1226',winop=.3)+car(60,g,B['L'],B['H'],B['wb'],B,'#ff7a3d',s,.2,fill='#ff7a3d',stroke=OR,sw=6,wincol='#0b1226',winop=.3)+_g(g)
+    y=g-limit*s
+    o+=f'<line x1="30" x2="970" y1="{y:.1f}" y2="{y:.1f}" stroke="#ff5a4d" stroke-width="7" stroke-dasharray="18 10"/>'+t(970,y-14,52,f'기계식 주차 높이 제한 예 {limit:,}mm','#ff8a7d','end')
+    o+=t(60,g+75,54,f'{na} {A["H"]:,}',BL)+t(940,g+75,54,f'{nb} {B["H"]:,}',OR,'end')
+    return svg(g+110,o)
+
+def city_d():
+    o='<rect x="40" y="30" width="430" height="420" rx="28" fill="#ffd84d"/><rect x="530" y="30" width="430" height="420" rx="28" fill="none" stroke="#6b7aa3" stroke-width="6"/>'
+    o+=t(255,150,64,'시내·정체','#0b1226','middle')+t(255,260,84,'유리해요','#0b1226','middle')+t(255,380,120,'✓','#0b1226','middle')
+    o+=t(745,150,64,'고속 장거리','#e8eefc','middle')+t(745,260,84,'차이 줄어요','#e8eefc','middle')
+    return svg(480,o)
