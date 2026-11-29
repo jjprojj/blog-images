@@ -39,7 +39,7 @@ def cover_vs(A,B,na,nb,hook,sub,chips):
         +f'<div class="swipe"><span>옆으로 넘겨 보세요 →</span><span class="go"><img src="{C.LOGO}" alt="">카쌉에서 확인</span></div>')
 def cover_rank(A,big,unit,hook,sub,chips):
     s=800/A['L']; g=int(A['H']*s)+30
-    o=car(100,g,A['L'],A['H'],A['wb'],A,'#ffd84d',s,.75,fill='#ffd84d',stroke='#ffe98f',sw=7,wincol='#0b1226',winop=.3)
+    o=car(100,g,A['L'],A['H'],A['wb'],A,'#1b2a52',s,.95,fill='#1b2a52',stroke='#ffd84d',sw=7,wincol='#0b1226',winop=.3)+t(520,g-A['H']*s*.28,230,'?','#ffd84d','middle',900)
     o+=f'<line x1="20" x2="980" y1="{g}" y2="{g}" stroke="#6b7aa3" stroke-width="3"/>'
     art=svg(g+10,o)
     bigh=f'<div style="font-size:20cqw;line-height:.95;font-weight:900;color:#ffd84d;letter-spacing:-.05em;margin-top:2cqw">{big}<small style="font-size:8cqw;color:#fff;letter-spacing:0;margin-left:2cqw">{unit}</small></div>'

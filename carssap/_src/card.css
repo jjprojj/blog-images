@@ -67,3 +67,5 @@
 .v2 .swipe .go{display:flex;align-items:center;gap:2cqw;font-weight:900;border-bottom:2px solid #ffd84d;padding-bottom:1cqw;font-size:4.8cqw}
 .v2 .swipe .go img{width:7cqw;height:7cqw;border-radius:1.8cqw}
 .v2 .vs{position:absolute;right:7cqw;top:47%;width:15cqw;height:15cqw;border-radius:50%;background:#ffd84d;color:#0b1226;font-weight:900;font-size:6.6cqw;display:grid;place-items:center;box-shadow:0 0 0 1.4cqw rgba(255,216,77,.25)}
+
+.v2 .chip b.q{color:#ffd84d;font-size:7.4cqw;letter-spacing:.2em}
