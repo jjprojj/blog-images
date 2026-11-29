@@ -110,19 +110,19 @@ def cover():
         y = H - 520
         for ln in lines:
             w = d.textlength(ln, font=T['title'](104)); d.rectangle([60, y, 60 + w + 40, y + 128], fill=ACC); d.text((80, y + 2), ln, font=T['title'](104), fill=(14, 14, 14)); y += 142
-        d.text((64, y + 16), tag.upper() if tag.isascii() else tag, font=cjk('Bold', 34), fill=(245, 245, 240))
+        # 2026-11-29: 하단 요일 글자(수 스트릿)는 상단 STREET 스티커와 겹쳐 뺌
         st = Image.new('RGBA', (300, 90), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rounded_rectangle([0, 0, 299, 89], radius=10, fill=ACC); sd.text((24, 14), 'STREET', font=T['title'](56), fill=(14, 14, 14))
         st = st.rotate(8, expand=True, resample=Image.BICUBIC); im.paste(st, (W - 340, 50), st)
         d.text((64, H - 70), '옆으로 넘겨보세요  →', font=cjk('Medium', 28), fill=(220, 220, 214))
     elif C == 'heritage':
         im = grad_bottom(base, 0.5, 210, (14, 16, 24)); d = ImageDraw.Draw(im)
         d.rectangle([34, 34, W - 34, H - 34], outline=ACC, width=3); d.rectangle([48, 48, W - 48, H - 48], outline=ACC, width=1)
-        d.text((W / 2 - d.textlength('H E R I T A G E', font=cjk('Medium', 24, True)) / 2, 84), 'H E R I T A G E', font=cjk('Medium', 24, True), fill=ACC)
         y = H - 400
         for ln in lines:
             w = d.textlength(ln, font=T['title'](88)); d.text(((W - w) / 2, y), ln, font=T['title'](88), fill=INK); y += 112
         d.line([W / 2 - 60, y + 14, W / 2 + 60, y + 14], fill=ACC, width=2)
-        t = tag; d.text(((W - d.textlength(t, font=cjk('Medium', 28, True))) / 2, y + 36), t, font=cjk('Medium', 28, True), fill=ACC)
+        t = 'H E R I T A G E'  # 2026-11-29: 상단 라벨을 빼고 하단에 영어로
+        d.text(((W - d.textlength(t, font=cjk('Medium', 28, True))) / 2, y + 36), t, font=cjk('Medium', 28, True), fill=ACC)
     else:
         im = grad_bottom(base, 0.6, 250, (8, 10, 16)); d = ImageDraw.Draw(im)
         top = Image.new('RGBA', (W, 260), (0, 0, 0, 0)); td = ImageDraw.Draw(top)
