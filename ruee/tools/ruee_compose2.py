@@ -228,3 +228,5 @@ im = imgs[6].copy(); d = ImageDraw.Draw(im); f = cjk('Black', 26); d.rectangle([
 pill(im, 7); im.save(f'{out}/07.jpg', quality=88)
 summary().save(f'{out}/08.jpg', quality=88); tips().save(f'{out}/09.jpg', quality=88); closing().save(f'{out}/10.jpg', quality=88)
 print('ok', out)
+import subprocess, sys, os
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ruee_aimeta.py'), out], stdout=subprocess.DEVNULL)
