@@ -34,3 +34,4 @@ for line in open('outline_src/carsize_enc.txt'):
         n+=1
 json.dump(o,open('outlines.json','w'),ensure_ascii=False,separators=(',',':'))
 print('added',n,'total',len(o))
+# (후처리) 병합 뒤 yb 아래로 내려간 점은 yb 로 눌러 바닥 그림자/휠 돌출을 없앤다 -- 아래 스니펫은 최초 병합 때 한 번 적용했다.

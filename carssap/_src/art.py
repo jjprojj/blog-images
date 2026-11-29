@@ -11,7 +11,7 @@ def _smooth(pts):
         p=pts[i]; m=mid(p,pts[(i+1)%n]); d+=f' Q{p[0]:.1f} {p[1]:.1f} {m[0]:.1f} {m[1]:.1f}'
     return d+'Z'
 
-def _soft(P,n=120,k=5):
+def _soft(P,n=260,k=2):
     # 점들을 일정 간격으로 다시 찍고 이웃과 평균 내어 사진 윤곽의 잔 떨림을 없앤다
     import math
     Q=P+[P[0]]; seg=[math.dist(Q[i],Q[i+1]) for i in range(len(P))]; tot=sum(seg)
