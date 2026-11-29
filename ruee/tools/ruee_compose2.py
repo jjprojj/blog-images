@@ -58,6 +58,8 @@ def title_draw(im, lines, x, y, size, fill, step=1.2, skew=False):
 def pill(im, n):  # 하단 중앙: 컨셉 이름 + 장 번호
     d = ImageDraw.Draw(im); t = f"{T['name']}  {n:02d}/{TOTAL}"; f = cjk('Bold', 22); w = d.textlength(t, font=f)
     x = (W - w) / 2 - 22; y = H - 62
+    if C == 'active':
+        d.rectangle([x, y, x + w + 44, y + 40], fill=(16, 17, 20)); d.rectangle([x, y, x + 8, y + 40], fill=ACC); d.text((x + 26, y + 6), t, font=f, fill=(255, 255, 255)); return
     d.rounded_rectangle([x, y, x + w + 44, y + 40], radius=20, fill=ACC if C in ('street', 'active') else (INK if C == 'daily' else BG), outline=ACC if C == 'heritage' else None, width=2)
     d.text((x + 22, y + 6), t, font=f, fill=on_acc if C in ('street', 'active') else (BG if C == 'daily' else ACC))
 
@@ -80,7 +82,7 @@ def memo(im, text, idx, sport=None, force=None):
     elif C == 'heritage':
         cd.rectangle([20, 20, bw + 20, bh + 20], fill=(241, 235, 221)); cd.rectangle([28, 28, bw + 12, bh + 12], outline=ACC, width=2); tc, nc = (30, 28, 24), (150, 120, 60)
     else:
-        cd.rounded_rectangle([20, 20, bw + 20, bh + 20], radius=26, fill=ACC); tc, nc = (255, 255, 255), (255, 255, 255)
+        cd.rectangle([20, 20, bw + 20, bh + 20], fill=(250, 250, 246)); cd.rectangle([20, 20, bw + 20, 30], fill=ACC); tc, nc = (16, 17, 20), ACC
     label = (sport or f'{idx:02d}') if C == 'active' else f'{idx:02d}'
     cd.text((50, 40), label, font=cjk('Black', 22), fill=nc)
     yy = 80
@@ -175,14 +177,32 @@ def tips():  # 09 스타일링 3줄
     y = title_draw(im, ['이번 주', '스타일링 3줄'], M, 190, 92, INK, 1.2)
     y += 50
     for k, tp in enumerate(spec['tips'][:3]):
-        d.text((M, y), f'{k + 1:02d}', font=cjk('Black', 40), fill=ACC)
+        if C == 'active': d.rectangle([M, y - 6, M + 84, y + 56], fill=ACC); d.text((M + 14, y), f'{k + 1:02d}', font=cjk('Black', 40), fill=(255, 255, 255))
+        else: d.text((M, y), f'{k + 1:02d}', font=cjk('Bold', 40), fill=ACC)
         ls = wrap(d, tp, T['body'](38), W - M * 2 - 110)
         for j, ln in enumerate(ls[:3]): d.text((M + 110, y + j * 56), ln, font=T['body'](38), fill=INK)
         y += max(len(ls), 1) * 56 + 56; d.line([M + 110, y - 30, W - M, y - 30], fill=LINE, width=1)
     d.text((M, H - 170), '저장해두고 옷 고를 때 꺼내보세요', font=cjk('Bold', 30), fill=SUB)
     pill(im, 9); return im
 
+def closing_active():
+    base = imgs[0].copy(); im = grad_bottom(base, 0.18, 245, (8, 10, 16)); d = ImageDraw.Draw(im)
+    mf = cjk('Black', 64, True); t = 'R U É E'; d.text(((W - d.textlength(t, font=mf)) / 2, 70), t, font=mf, fill=(255, 255, 255))
+    d.line([W / 2 - 40, 160, W / 2 + 40, 160], fill=ACC, width=4)
+    lines = spec.get('closing', ['내일 뭐 입지 싶을 때', '다시 보러 오세요']); y = 760
+    d.rectangle([80, y + 6, 90, y + 6 + 2 * 112 - 14], fill=ACC)
+    for ln in lines: d.text((116, y), ln, font=T['title'](72), fill=(255, 255, 255)); y += 112
+    d.text((116, y + 10), '이번 주도 네 가지 컨셉으로 올라와요', font=cjk('Medium', 30), fill=(215, 215, 210))
+    chips = [('MON', 'DAILY', 'daily'), ('WED', 'STREET', 'street'), ('FRI', 'HERITAGE', 'heritage'), ('SAT', 'ACTIVE', 'active')]; x = 116; y0 = y + 90
+    for day, nm, key in chips:
+        on = key == C; f = cjk('Black', 26); w = int(d.textlength(f'{day} {nm}', font=f)) + 40
+        if x + w > W - 60: x = 116; y0 += 70
+        d.rectangle([x, y0, x + w, y0 + 52], fill=ACC if on else None, outline=(255, 255, 255) if not on else ACC, width=2); d.text((x + 20, y0 + 9), f'{day} {nm}', font=f, fill=(255, 255, 255)); x += w + 14
+    d.text((116, H - 190), '@ruee_look', font=cjk('Bold', 34), fill=(255, 255, 255))
+    pill(im, 10); return im
+
 def closing():  # 10 마무리
+    if C == 'active': return closing_active()
     im = imgs[0].filter(ImageFilter.GaussianBlur(6)); im = Image.blend(im, Image.new('RGB', (W, H), BG), 0.82); d = ImageDraw.Draw(im)
     lines = spec.get('closing', ['내일 뭐 입지 싶을 때', '다시 보러 오세요'])
     y = title_draw(im, lines, 80, 330, 76, INK, 1.3); d = ImageDraw.Draw(im)
@@ -203,7 +223,7 @@ for i in range(5):
     im = imgs[i + 1].copy()
     if i < len(notes) and notes[i].strip(): im = memo(im, notes[i].strip(), i + 1, sports[i] if i < len(sports) else None, npos[i] if i < len(npos) else None)
     pill(im, i + 2); im.save(f'{out}/{i + 2:02d}.jpg', quality=88)
-im = imgs[6].copy(); d = ImageDraw.Draw(im); f = cjk('Black', 26); d.rectangle([40, 40, 40 + d.textlength('DETAIL', font=f) + 40, 90], fill=ACC); d.text((60, 48), 'DETAIL', font=f, fill=on_acc)
+im = imgs[6].copy(); d = ImageDraw.Draw(im); f = cjk('Black', 26); d.rectangle([40, 40, 40 + d.textlength('DETAIL', font=f) + 40, 90], fill=(250, 250, 246) if C == 'active' else ACC); d.rectangle([40, 40, 40 + d.textlength('DETAIL', font=f) + 40, 48], fill=ACC) if C == 'active' else None; d.text((60, 52), 'DETAIL', font=f, fill=(16, 17, 20) if C == 'active' else on_acc)
 pill(im, 7); im.save(f'{out}/07.jpg', quality=88)
 summary().save(f'{out}/08.jpg', quality=88); tips().save(f'{out}/09.jpg', quality=88); closing().save(f'{out}/10.jpg', quality=88)
 print('ok', out)
