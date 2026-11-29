@@ -17,7 +17,7 @@ def ttf(name, s): return ImageFont.truetype(os.path.join(FD, name), s)
 hexrgb = lambda h: tuple(int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
 THEMES = {
  'daily': dict(name='DAILY', bg='#F7F1E8', ink='#1B1B1F', sub='#7C7168', acc='#D63A2C', line='#DDD2C3', title=lambda s: ttf('GowunBatang-Bold.ttf', s), body=lambda s: cjk('Bold', s)),
- 'street': dict(name='STREET', bg='#0E0E0E', ink='#F5F5F0', sub='#9A9A94', acc='#C6F432', line='#333333', title=lambda s: ttf('BlackHanSans-Regular.ttf', s), body=lambda s: cjk('Bold', s)),
+ 'street': dict(name='STREET', bg='#1B2FC9', ink='#FFFFFF', sub='#C3CBFF', acc='#C6F432', line='#4A5BE0', title=lambda s: ttf('BlackHanSans-Regular.ttf', s), body=lambda s: cjk('Bold', s)),
  'heritage': dict(name='HERITAGE', bg='#1E3354', ink='#F6F1E4', sub='#B7C3D8', acc='#E8C55A', line='#3B5379', title=lambda s: ttf('GowunBatang-Bold.ttf', s), body=lambda s: cjk('Bold', s)),
  'active': dict(name='ACTIVE', bg='#F4F4EF', ink='#101114', sub='#6B6E75', acc=spec.get('accent', '#1F4FFF'), line='#D0D2D6', title=lambda s: cjk('Black', s), body=lambda s: cjk('Bold', s)),
 }
