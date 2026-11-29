@@ -7,6 +7,14 @@ def rdp(P,e):
     if dist[i]>e:
         l=rdp(P[:i+2],e);r=rdp(P[i+1:],e);return l[:-1]+r
     return [P[0],P[-1]]
+def despur(r,yb,m=.03):
+    out=[]
+    for p in r:
+        if out and p[1]<yb+m and p[0]>out[-1][0] and (p[1]<yb+m) and (out[-1][1]<yb+m or p[0]>.5):
+            if out[-1][1]>=yb+m: out.append((out[-1][0]-.02,yb))
+            continue
+        out.append(p)
+    return out
 def simp(p,yb,sig=3.0,eps=.0075,n=240):
     P=np.array([[float(v) for v in t.split(',')] for t in p.split()])
     Q=np.vstack([P,P[:1]]);seg=np.hypot(*np.diff(Q,axis=0).T);s=np.r_[0,np.cumsum(seg)];L=s[-1]
@@ -16,6 +24,7 @@ def simp(p,yb,sig=3.0,eps=.0075,n=240):
     X,Y=sm(X),sm(Y);Y=np.maximum(Y,yb)
     pts=list(zip(X,Y));pts=pts+[pts[0]]
     h=len(pts)//2;a=rdp(pts[:h+1],eps);b=rdp(pts[h:],eps);r=a[:-1]+b[:-1]
+    r=despur(r,yb)
     return ' '.join('%.3f,%.3f'%(x,y) for x,y in r)
 if __name__=='__main__':
     o=json.load(open('outline_src/outlines_detailed_backup.json'))
