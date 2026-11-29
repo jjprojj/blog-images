@@ -16,7 +16,7 @@ def cjk(name, s, serif=False): return ImageFont.truetype(NO + ('NotoSerifCJK-' i
 def ttf(name, s): return ImageFont.truetype(os.path.join(FD, name), s)
 hexrgb = lambda h: tuple(int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
 THEMES = {
- 'daily': dict(name='DAILY', bg='#F3EEE4', ink='#1F1B17', sub='#7A6F63', acc='#B5573A', line='#D6CCBB', title=lambda s: ttf('GowunBatang-Bold.ttf', s), body=lambda s: cjk('Medium', s)),
+ 'daily': dict(name='DAILY', bg='#F7F1E8', ink='#1B1B1F', sub='#7C7168', acc='#D63A2C', line='#DDD2C3', title=lambda s: ttf('GowunBatang-Bold.ttf', s), body=lambda s: cjk('Bold', s)),
  'street': dict(name='STREET', bg='#0E0E0E', ink='#F5F5F0', sub='#9A9A94', acc='#C6F432', line='#333333', title=lambda s: ttf('BlackHanSans-Regular.ttf', s), body=lambda s: cjk('Bold', s)),
  'heritage': dict(name='HERITAGE', bg='#1E3354', ink='#F6F1E4', sub='#B7C3D8', acc='#E8C55A', line='#3B5379', title=lambda s: ttf('GowunBatang-Bold.ttf', s), body=lambda s: cjk('Bold', s)),
  'active': dict(name='ACTIVE', bg='#F4F4EF', ink='#101114', sub='#6B6E75', acc=spec.get('accent', '#1F4FFF'), line='#D0D2D6', title=lambda s: cjk('Black', s), body=lambda s: cjk('Bold', s)),
@@ -60,8 +60,8 @@ def pill(im, n):  # 하단 중앙: 컨셉 이름 + 장 번호
     x = (W - w) / 2 - 22; y = H - 62
     if C == 'active':
         d.rectangle([x, y, x + w + 44, y + 40], fill=(16, 17, 20)); d.rectangle([x, y, x + 8, y + 40], fill=ACC); d.text((x + 26, y + 6), t, font=f, fill=(255, 255, 255)); return
-    d.rounded_rectangle([x, y, x + w + 44, y + 40], radius=20, fill=ACC if C in ('street', 'active', 'heritage') else (INK if C == 'daily' else BG))
-    d.text((x + 22, y + 6), t, font=f, fill=on_acc if C in ('street', 'active', 'heritage') else (BG if C == 'daily' else ACC))
+    d.rounded_rectangle([x, y, x + w + 44, y + 40], radius=20, fill=ACC if C in ('street', 'active', 'heritage', 'daily') else BG)
+    d.text((x + 22, y + 6), t, font=f, fill=on_acc if C in ('street', 'active', 'heritage', 'daily') else ACC)
 
 def busy(im, box):
     sm = im.resize((W // 8, H // 8)).filter(ImageFilter.GaussianBlur(1))
@@ -76,7 +76,7 @@ def memo(im, text, idx, sport=None, force=None):
     card = Image.new('RGBA', (bw + 40, bh + 40), (0, 0, 0, 0)); cd = ImageDraw.Draw(card)
     sh = Image.new('L', card.size, 0); ImageDraw.Draw(sh).rectangle([26, 28, bw + 26, bh + 28], fill=80); card.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)))
     if C == 'daily':
-        cd.rectangle([20, 20, bw + 20, bh + 20], fill=(247, 243, 236)); tc, nc = INK, ACC
+        cd.rectangle([20, 20, bw + 20, bh + 20], fill=(252, 250, 245)); cd.rectangle([20, 20, bw + 20, 30], fill=ACC); tc, nc = INK, ACC
     elif C == 'street':
         cd.rectangle([20, 20, bw + 20, bh + 20], fill=(12, 12, 12)); cd.rectangle([20, 20, bw + 20, 30], fill=ACC); tc, nc = ACC, (245, 245, 240)
     elif C == 'heritage':
@@ -87,7 +87,7 @@ def memo(im, text, idx, sport=None, force=None):
     cd.text((50, 40), label, font=cjk('Black', 22), fill=nc)
     yy = 80
     for l in lines: cd.text((50, yy), l, font=f, fill=tc); yy += 46
-    rot = {'street': 2.2, 'daily': 0, 'heritage': -1.6, 'active': 0}[C]
+    rot = {'street': 2.2, 'daily': -1.6, 'heritage': -1.6, 'active': 0}[C]
     if rot: card = card.rotate(rot, resample=Image.BICUBIC, expand=True)
     im.paste(card, (x - 20, y - 20), card); return im
 
@@ -99,12 +99,13 @@ def grad_bottom(base, start=0.52, strength=215, col=(14, 14, 14)):
 def cover():
     base = imgs[0].copy(); tag = spec['tag']; lines = spec['title'][:2]
     if C == 'daily':
-        im = base; d = ImageDraw.Draw(im); ch = 330; y0 = H - ch - 56
-        d.rectangle([56, y0, W - 56, y0 + ch], fill=(243, 238, 228))
-        d.text((92, y0 + 30), 'RUÉE · DAILY', font=cjk('Bold', 24), fill=ACC); d.text((W - 92 - d.textlength(tag, font=cjk('Medium', 24)), y0 + 30), tag, font=cjk('Medium', 24), fill=SUB)
-        d.line([92, y0 + 74, W - 92, y0 + 74], fill=LINE, width=2)
-        title_draw(im, lines, 92, y0 + 100, 70, INK, 1.25)
-        d.text((92, y0 + ch - 56), '옆으로 넘겨보세요  →', font=cjk('Regular', 26), fill=SUB)
+        im = grad_bottom(base, 0.5, 215, (20, 20, 24)); d = ImageDraw.Draw(im)
+        st = Image.new('RGBA', (400, 70), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rectangle([0, 0, 399, 69], fill=ACC); sd.text((22, 10), 'Everyday Edit', font=ttf('PlayfairBI.ttf', 40), fill=(255, 255, 255))
+        st = st.rotate(-3, expand=True, resample=Image.BICUBIC); im.paste(st, (52, 56), st); d = ImageDraw.Draw(im)
+        y = H - 430
+        for ln in lines: d.text((64, y), ln, font=T['title'](84), fill=(255, 255, 255)); y += 108
+        d.rectangle([64, y + 18, 64 + 90, y + 24], fill=ACC)
+        d.text((64, y + 44), 'DAILY  ·  MON  ·  COUPLE LOOK', font=ttf('PlayfairB.ttf', 26), fill=(255, 226, 150))
     elif C == 'street':
         im = grad_bottom(base, 0.5, 190); d = ImageDraw.Draw(im)
         y = H - 520
