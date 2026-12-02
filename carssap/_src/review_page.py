@@ -1,5 +1,5 @@
 """검수 페이지(아티팩트용 HTML) 생성. 승인은 2단계(승인 → 네, 승인할게요). 시트 '게시' 탭 상태를 직접 바꾼다.
-posts: [{num, day, kind, title, caption, when('2026-11-30 10:00'), thumbs:[data URI...]}]
+posts: [{num, day, kind, title, caption, thread(스레드 글, 없으면 ''), when('2026-11-30 10:00'), thumbs:[data URI...]}]
 publish 때 capabilities: {"mcp": {"servers": [{"server": "Google Sheets", "tools": ["get_values", "update_values"]}]}}"""
 import json, html
 
@@ -33,7 +33,7 @@ textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--li
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:12px;z-index:9}#lb img{max-width:100%;max-height:100%;border-radius:6px}
 </style>
 <div class="wrap">
-<header><h1>카쌉 인스타 주간 검수</h1><p class="sub">__WEEK__ · 글마다 카드와 문구를 확인하고 승인하세요. 승인하면 정해진 요일 10시에 올라가요. 승인하지 않은 글은 올라가지 않아요.</p></header>
+<header><h1>카쌉 인스타 주간 검수</h1><p class="sub">__WEEK__ · 글마다 카드, 인스타 캡션, 스레드 글을 확인하고 승인하세요. 승인하면 정해진 요일 10시에 인스타와 스레드가 같이 올라가요. 승인하지 않은 글은 올라가지 않아요.</p></header>
 <div id="all"></div><div id="list" class="wrap" style="gap:14px"></div><p id="net" class="msg"></p></div>
 <div id="lb"><img alt=""></div>
 <script type="application/json" id="d">__DATA__</script>
@@ -69,6 +69,7 @@ function card(p){
   var bl=E('button','nav l','‹'),br=E('button','nav r','›');bl.onclick=function(){go(Math.round(car.scrollLeft/(car.clientWidth+8))-1)};br.onclick=function(){go(Math.round(car.scrollLeft/(car.clientWidth+8))+1)};
   cv.append(car,cnt,bl,br); el.append(cv,dots);
   var d=E('details'); d.append(E('summary',null,'캡션 보기 (눌러서 펼치기)')); var pre=E('pre',null,p.caption); d.append(pre); el.append(d);
+  if(p.thread){var dt=E('details'); dt.open=true; dt.append(E('summary',null,'스레드 글 (인스타와 같이 올라가요)')); dt.append(E('pre',null,p.thread)); el.append(dt)} else {el.append(E('p','msg','스레드 글 없음 (인스타만 올라가요)'))}
   var act=E('div','row'), pd=pend[p.num];
   if(!r){act.append(E('span','msg','시트 상태를 불러오는 중이거나 읽지 못했어요.'))}
   else if(s==='게시완료'){act.append(E('span','msg','이미 올라간 글이에요.'))}
