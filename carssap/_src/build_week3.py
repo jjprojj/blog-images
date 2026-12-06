@@ -66,7 +66,7 @@ plans[7] = dict(
   V.steps2(P + '072.jpg', 5, 'TIP · 어린이보호구역', '<em>스쿨존</em> 규칙',
     ['신호등 없는 횡단보도는 <em>사람이 없어도</em> 멈춰요', '교차로든 아니든 <em>똑같아요</em>', '주변을 <em>천천히</em> 살펴요'], '도로교통법 안내 기준'),
   V.photo2(P + '078.jpg', '카쌉 · 교통규칙', '이러면 위반이에요', '사람이 있는데<br><em class="no">슬쩍 지나가면</em> 안 돼요', '서행만 하고 지나가도 <em class="no">단속</em>될 수 있어요', '', False)],
- quiz=closer('지붕이 가장 높은 차와<br>가장 낮은 차, 차이는?', tall_d(D('hyundai-staria'), D('porsche-911'), '스타리아', '911'), '? cm', '카쌉에 있는 차 중에서'))
+ quiz=closer('스타리아와 911<br>지붕 높이 차이는?', tall_d(D('hyundai-staria'), D('porsche-911'), '스타리아', '911'), '? cm', '카쌉에 있는 차 중에서'))
 
 # ---------------- 8 (화 12/8) 크기 비교: 카니발 vs 팰리세이드 ----------------
 A, B = D('kia-carnival'), D('hyundai-palisade')
@@ -80,7 +80,7 @@ plans[8] = dict(
   V.tip_card(0, '바퀴 간격이 길면<br><span class="y">실내가 넓어요</span>', wb2(A, B, '카니발', '팰리세이드'), ['바퀴 간격은 카니발이 12cm 더 길어요', '보통 뒷좌석 무릎 공간이 넉넉해져요']),
   bars_card(5, f'1년 연료비는<br><span class="b">{fa - fb}만 원</span> 차이', f'연 15,000km, 휘발유 {FUEL:,}원/L 기준 · 가솔린끼리', (fa, fb, f'{fa}만', f'{fb}만', '카니발', '팰리세이드')),
   bars_card(6, f'시작가는<br><span class="b">{pb - pa}만 원</span> 차이', '카니발 가솔린 3.5, 팰리세이드 가솔린 2.5 터보 기준', (pa, pb, f'{pa:,}만', f'{pb:,}만', '카니발', '팰리세이드'))],
- quiz=closer('가장 큰 차와 가장 작은 차<br>바퀴 간격 차이는?', wbq_d(D('tesla-cybertruck'), D('hyundai-casper'), '사이버트럭', '캐스퍼'), '? cm', '바퀴 중심 사이 간격이에요'))
+ quiz=closer('사이버트럭과 캐스퍼<br>바퀴 간격 차이는?', wbq_d(D('tesla-cybertruck'), D('hyundai-casper'), '사이버트럭', '캐스퍼'), '? cm', '바퀴 중심 사이 간격이에요'))
 
 # ---------------- 9 (수 12/9) 순위: 전기차 전비 TOP 5 ----------------
 ca = man(KM / 5.8 * KWH); gb = man(KM / 14.3 * FUEL)
@@ -96,7 +96,7 @@ plans[9] = dict(
   V.tip_card(0, '전비는 <span class="y">클수록</span><br>전기를 적게 써요', svg(300, t(500, 170, 140, '5.8km / 1kWh', '#ffd84d', 'middle') + t(500, 260, 56, '전기 1kWh로 갈 수 있는 거리', '#e8eefc', 'middle')), ['전비 숫자가 큰 차일수록 같은 거리를 싸게 가요', '충전 요금은 충전소마다 달라요']),
   bars_card(5, f'1년 연료비<br><span class="y">{gb - ca}만 원</span> 절약', f'연 15,000km, 충전 {KWH}원/kWh, 휘발유 {FUEL:,}원/L 가정', (gb, ca, f'{gb}만', f'{ca}만', '아반떼 가솔린', '캐스퍼 EV', '#8ea0c8', '#ffd84d')),
   bars_card(6, f'대신 시작가는<br><span class="y">{cpe - av}만 원</span> 더 비싸요', f'연료비 절약 {gb - ca}만 원으로 메우면 약 {(cpe - av) / (gb - ca):.1f}년이 걸려요', (cpe - av, gb - ca, f'{cpe - av}만', f'{gb - ca}만', '추가 가격', '연 절약', '#8ea0c8', '#ffd84d'))],
- quiz=closer('전기차 중 가장 긴 차와<br>가장 짧은 차, 차이는?', V.vs_art(D('benz-eqs'), D('hyundai-casper-electric'), 'EQS', '캐스퍼 EV'), '? cm', '카쌉에 있는 전기차 중에서'))
+ quiz=closer('EQS와 캐스퍼 EV<br>길이 차이는 <span class="y">몇 cm?</span>', V.vs_art(D('benz-eqs'), D('hyundai-casper-electric'), 'EQS', '캐스퍼 EV'), '? cm', '카쌉에 있는 전기차끼리'))
 
 # ---------------- 10 (목 12/10) 실용: 겨울 시동 방전 ----------------
 plans[10] = dict(
