@@ -55,7 +55,24 @@ def title_draw(im, lines, x, y, size, fill, step=1.2, skew=False):
         y += int(size * step)
     return y
 
+CLEAN = os.environ.get('RUEE_CLEAN') == '1'
+def _ink(im, box):
+    x0, y0, x1, y1 = [int(v) for v in box]; lum = ImageStat.Stat(im.crop((x0, y0, x1, y1)).convert('L')).mean[0]
+    return ((255, 255, 255), (0, 0, 0)) if lum < 140 else ((20, 20, 22), (255, 255, 255))
+def _soft_text(im, xy, text, font, fill, halo, spacing=10, anchor='la'):
+    lay = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).text(xy, text, font=font, fill=halo + (150,), anchor=anchor, spacing=spacing)
+    lay = lay.filter(ImageFilter.GaussianBlur(7)); im.paste(lay, (0, 0), lay)
+    ImageDraw.Draw(im).text(xy, text, font=font, fill=fill, anchor=anchor, spacing=spacing)
+def clean_pill(im, n):
+    t = f"{n:02d} / {TOTAL}"; f = cjk('Medium', 24); fill, halo = _ink(im, (W - 200, 30, W - 30, 80)); _soft_text(im, (W - 44, 44), t, f, fill, halo, anchor='ra')
+def clean_memo(im, text, idx, sport=None):
+    f = T['body'](38); lines = text.split(chr(10))[:3]; lab = (sport or f'{idx:02d}') if C == 'active' else f'{idx:02d}'
+    bw = int(max(ImageDraw.Draw(im).textlength(l, font=f) for l in lines)) + 20; bh = 40 + 52 * len(lines)
+    fill, halo = _ink(im, (44, 44, 44 + bw, 44 + bh)); d = ImageDraw.Draw(im)
+    _soft_text(im, (48, 48), lab, cjk('Black', 24), ACC if fill[0] < 100 else fill, halo)
+    _soft_text(im, (48, 90), '\n'.join(lines), f, fill, halo, spacing=12); return im
 def pill(im, n):  # 하단 중앙: 컨셉 이름 + 장 번호
+    if CLEAN: return clean_pill(im, n)
     d = ImageDraw.Draw(im); t = f"{T['name']}  {n:02d}/{TOTAL}"; f = cjk('Bold', 22); w = d.textlength(t, font=f)
     x = (W - w) / 2 - 22; y = H - 62
     if C == 'active':
@@ -222,9 +239,14 @@ cov = cover(); cov.save(f'{out}/01.jpg', quality=88)
 notes = spec.get('notes', []); sports = spec.get('sports', [None] * 5); npos = spec.get('note_pos', [None] * 5)
 for i in range(5):
     im = imgs[i + 1].copy()
-    if i < len(notes) and notes[i].strip(): im = memo(im, notes[i].strip(), i + 1, sports[i] if i < len(sports) else None, npos[i] if i < len(npos) else None)
+    if CLEAN and i < len(notes) and notes[i].strip(): im = clean_memo(im, notes[i].strip(), i + 1, sports[i] if i < len(sports) else None)
+    elif i < len(notes) and notes[i].strip(): im = memo(im, notes[i].strip(), i + 1, sports[i] if i < len(sports) else None, npos[i] if i < len(npos) else None)
     pill(im, i + 2); im.save(f'{out}/{i + 2:02d}.jpg', quality=88)
-im = imgs[6].copy(); d = ImageDraw.Draw(im); f = cjk('Black', 26); d.rectangle([40, 40, 40 + d.textlength('DETAIL', font=f) + 40, 90], fill=(250, 250, 246) if C == 'active' else ACC); d.rectangle([40, 40, 40 + d.textlength('DETAIL', font=f) + 40, 48], fill=ACC) if C == 'active' else None; d.text((60, 52), 'DETAIL', font=f, fill=(16, 17, 20) if C == 'active' else on_acc)
+im = imgs[6].copy(); d = ImageDraw.Draw(im); f = cjk('Black', 26)
+if CLEAN:
+    _fl, _ha = _ink(im, (40, 40, 260, 100)); _soft_text(im, (48, 48), 'DETAIL', cjk('Black', 28), _fl, _ha)
+else:
+    d.rectangle([40, 40, 40 + d.textlength('DETAIL', font=f) + 40, 90], fill=(250, 250, 246) if C == 'active' else ACC); d.rectangle([40, 40, 40 + d.textlength('DETAIL', font=f) + 40, 48], fill=ACC) if C == 'active' else None; d.text((60, 52), 'DETAIL', font=f, fill=(16, 17, 20) if C == 'active' else on_acc)
 pill(im, 7); im.save(f'{out}/07.jpg', quality=88)
 summary().save(f'{out}/08.jpg', quality=88); tips().save(f'{out}/09.jpg', quality=88); closing().save(f'{out}/10.jpg', quality=88)
 print('ok', out)
