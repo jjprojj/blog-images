@@ -1,7 +1,9 @@
 {
  "005": {
   "tags": "dashboard,night,interior,dark",
-  "used": []
+  "used": [
+   10
+  ]
  },
  "006": {
   "tags": "frost,window,detail,dark",
@@ -185,7 +187,9 @@
  },
  "048": {
   "tags": "dashboard,dusk",
-  "used": []
+  "used": [
+   10
+  ]
  },
  "049": {
   "tags": "highway,light-trails,wet",
@@ -201,7 +205,9 @@
  },
  "052": {
   "tags": "battery,jumper,detail",
-  "used": []
+  "used": [
+   10
+  ]
  },
  "053": {
   "tags": "autumn,road",
@@ -277,11 +283,15 @@
  },
  "071": {
   "tags": "engine,garage",
-  "used": []
+  "used": [
+   10
+  ]
  },
  "072": {
   "tags": "topview,parking",
-  "used": []
+  "used": [
+   7
+  ]
  },
  "073": {
   "tags": "rain,window,city,cool",
@@ -307,7 +317,9 @@
  },
  "078": {
   "tags": "parking,apartment,dusk,cool",
-  "used": []
+  "used": [
+   7
+  ]
  },
  "079": {
   "tags": "interior,suv,bright,beige",
@@ -331,15 +343,21 @@
  },
  "084": {
   "tags": "steering,hands,suburb,bright",
-  "used": []
+  "used": [
+   7
+  ]
  },
  "085": {
   "tags": "crosswalk,morning,small-car,warm",
-  "used": []
+  "used": [
+   7
+  ]
  },
  "086": {
   "tags": "garage,symmetry,cool,bright",
-  "used": []
+  "used": [
+   10
+  ]
  },
  "087": {
   "tags": "dashboard,day,bright",
@@ -363,7 +381,9 @@
  },
  "092": {
   "tags": "key-fob,hands,bright,detail",
-  "used": []
+  "used": [
+   10
+  ]
  },
  "093": {
   "tags": "parking,topview,day",
@@ -553,7 +573,9 @@
  },
  "139": {
   "tags": "rear-mirror,driver,morning,bright",
-  "used": []
+  "used": [
+   7
+  ]
  },
  "140": {
   "tags": "compact-car,building,pastel,day",
