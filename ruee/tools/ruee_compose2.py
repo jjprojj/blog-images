@@ -115,14 +115,8 @@ def grad_bottom(base, start=0.52, strength=215, col=(14, 14, 14)):
 
 def cover():
     base = imgs[0].copy(); tag = spec['tag']; lines = spec['title'][:2]
-    if C == 'daily':
-        im = grad_bottom(base, 0.5, 215, (20, 20, 24)); d = ImageDraw.Draw(im)
-        st = Image.new('RGBA', (400, 70), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rectangle([0, 0, 399, 69], fill=ACC); sd.text((22, 10), 'Everyday Edit', font=ttf('PlayfairBI.ttf', 40), fill=(255, 255, 255))
-        st = st.rotate(-3, expand=True, resample=Image.BICUBIC); im.paste(st, (52, 56), st); d = ImageDraw.Draw(im)
-        y = H - 430
-        for ln in lines: d.text((64, y), ln, font=T['title'](84), fill=(255, 255, 255)); y += 108
-        d.rectangle([64, y + 18, 64 + 90, y + 24], fill=ACC)
-        d.text((64, y + 44), 'DAILY  ·  MON  ·  COUPLE LOOK', font=ttf('PlayfairB.ttf', 26), fill=(255, 226, 150))
+    if False:
+        pass
     elif C == 'street':
         im = grad_bottom(base, 0.5, 190); d = ImageDraw.Draw(im)
         y = H - 520
@@ -132,23 +126,14 @@ def cover():
         st = Image.new('RGBA', (300, 90), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rounded_rectangle([0, 0, 299, 89], radius=10, fill=ACC); sd.text((24, 14), 'STREET', font=T['title'](56), fill=(14, 14, 14))
         st = st.rotate(8, expand=True, resample=Image.BICUBIC); im.paste(st, (W - 340, 50), st)
         d.text((64, H - 70), '옆으로 넘겨보세요  →', font=cjk('Medium', 28), fill=(220, 220, 214))
-    elif C == 'heritage':
-        im = grad_bottom(base, 0.46, 235, (22, 38, 66)); d = ImageDraw.Draw(im)
-        st = Image.new('RGBA', (460, 70), (0, 0, 0, 0)); sd = ImageDraw.Draw(st); sd.rectangle([0, 0, 459, 69], fill=(250, 248, 240)); sd.text((22, 10), 'The Old Money Edit', font=ttf('PlayfairBI.ttf', 40), fill=(30, 51, 84))
-        st = st.rotate(-3, expand=True, resample=Image.BICUBIC); im.paste(st, (52, 56), st); d = ImageDraw.Draw(im)
-        y = H - 430
-        for ln in lines:
-            d.text((64, y), ln, font=T['title'](84), fill=INK); y += 108
-        d.rectangle([64, y + 18, 64 + 90, y + 24], fill=ACC)
-        d.text((64, y + 44), 'HERITAGE  ·  RALPH · BARBOUR · BROOKS', font=ttf('PlayfairB.ttf', 26), fill=ACC)
     else:
-        im = grad_bottom(base, 0.6, 250, (8, 10, 16)); d = ImageDraw.Draw(im)
+        im = grad_bottom(base, 0.6, 250, {'heritage': (14, 24, 46), 'daily': (22, 20, 20)}.get(C, (8, 10, 16))); d = ImageDraw.Draw(im)
         top = Image.new('RGBA', (W, 260), (0, 0, 0, 0)); td = ImageDraw.Draw(top)
         for yy in range(260): td.line([0, yy, W, yy], fill=(10, 12, 18, int(120 * (1 - yy / 260))))
         im.paste(top, (0, 0), top); d = ImageDraw.Draw(im)
         mf = cjk('Black', 74, True); t = 'R U É E'
         d.text(((W - d.textlength(t, font=mf)) / 2, 56), t, font=mf, fill=(255, 255, 255))
-        sub = 'ACTIVE ISSUE  ·  ' + tag; sf = cjk('Bold', 24)
+        sub = {'active': 'ACTIVE', 'daily': 'DAILY', 'heritage': 'HERITAGE'}.get(C, 'ACTIVE') + ' ISSUE  ·  ' + tag; sf = cjk('Bold', 24)
         d.text(((W - d.textlength(sub, font=sf)) / 2, 150), sub, font=sf, fill=(235, 235, 230))
         d.line([W / 2 - 40, 196, W / 2 + 40, 196], fill=ACC, width=4)
         y = H - 470
@@ -157,13 +142,13 @@ def cover():
         while fs > 56 and max(d.textlength(l, font=T['title'](fs)) for l in lines) > W - 160: fs -= 2
         for ln in lines:
             d.text((100, y), ln, font=T['title'](fs), fill=(255, 255, 255)); y += 124
-        sp = spec.get('sports') or []
+        sp = spec.get('sports') or spec.get('labels') or []
         if sp:
             chip = '  ·  '.join(sp[:5]); cf = cjk('Bold', 30)
             d.text((100, y + 14), chip, font=cf, fill=(235, 235, 228))
         d.text((100, H - 78), '옆으로 넘겨보세요  →', font=cjk('Medium', 28), fill=(225, 225, 220))
     mf = cjk('Bold', 30, True) if C == 'heritage' else cjk('Black', 30)
-    d = ImageDraw.Draw(im); t = 'R U É E'; d.text((W - 70 - d.textlength(t, font=mf), 62), t, font=mf, fill=(250, 247, 240)) if C not in ('street', 'heritage', 'active') else None
+    d = ImageDraw.Draw(im); t = 'R U É E'; d.text((W - 70 - d.textlength(t, font=mf), 62), t, font=mf, fill=(250, 247, 240)) if C not in ('street', 'heritage', 'active', 'daily') else None
     return im
 
 def page():
