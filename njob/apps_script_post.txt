@@ -372,3 +372,15 @@ function threadsPost_(sh, rowNo, r, no) {
     } catch (err) { Logger.log('스레드 실패 메일 오류: ' + err.message); }
   }
 }
+
+// 시트를 열 때 위쪽에 'N잡 자동화' 메뉴를 만듦
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('N잡 자동화')
+    .addItem('시트 처음 설정 (최초 1회)', 'setupNjob')
+    .addItem('인스타 연결 테스트 (게시 안 함)', 'testInstagram')
+    .addItem('스레드 연결 테스트 (게시 안 함)', 'checkThreads')
+    .addItem('승인 글 예약시각 채우기', 'assignSchedule')
+    .addItem('자동 게시 켜기 (최초 1회)', 'setupTriggers')
+    .addToUi();
+}
