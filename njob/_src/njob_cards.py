@@ -43,7 +43,7 @@ em{font-style:normal;color:var(--ac)}
 .cv-amber .sub{color:var(--cvfg,#191A1C);font-weight:800}.cv-amber .swipe{color:var(--cvfg,#191A1C)}.cv-amber .tag{color:var(--cvfg,#191A1C)}
 .cv-amber .logo i{background:var(--cvfg,#191A1C);color:var(--cvbg,#FBF9F4)}
 .cv-giant{background:var(--cream)!important;color:#191A1C}
-.cv-giant .gi{font-size:470px;line-height:.9;font-weight:900;letter-spacing:-.09em;color:var(--ac);margin-top:auto;margin-left:-14px}
+.cv-giant .gi{white-space:nowrap;font-size:470px;line-height:.9;font-weight:900;letter-spacing:-.09em;color:var(--ac);margin-top:auto;margin-left:-14px}
 .cv-giant .gi small{font-size:230px;letter-spacing:-.04em}
 .cv-giant .hk{font-size:132px;margin-top:20px}
 .cv-giant .sub{color:var(--mute)}.cv-giant .tag{color:var(--mute)}.cv-giant em{color:var(--ac)}
@@ -109,7 +109,7 @@ def card(c, n, total, tag, th):
         if kind == 'stat':
             mid = '<div class="stat">%s</div><div class="hk">%s</div>%s' % (e(c['stat']), e(c['hk']), sub)
         elif kind == 'giant':
-            mid = '<div class="gi">%s</div><div class="hk">%s</div>%s' % (e(c['stat']), e(c['hk']), sub)
+            mid = '<div class="gi" style="%s">%s</div><div class="hk">%s</div>%s' % (('font-size:%spx' % c['gs']) if c.get('gs') else '', e(c['stat']), e(c['hk']), sub)
         elif kind == 'alert':
             mid = '<div class="hk" style="margin-top:auto">%s</div>%s' % (e(c['hk']), sub)
         else:
