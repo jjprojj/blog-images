@@ -12,8 +12,6 @@ THEMES = {
  'base':   dict(dbg='#191A1C', lbg='#FBF9F4', ac='#F5B301', ac2='#F5B301', hl='rgba(245,179,1,.55)', wbg='rgba(245,179,1,.14)', cover='base'),
  'tax':    dict(dbg='#191A1C', lbg='#FBF9F4', ac='#F5B301', ac2='#F5B301', hl='rgba(245,179,1,.55)', wbg='rgba(245,179,1,.14)', cover='amber'),
  'refund': dict(dbg='#1B1512', lbg='#FFF6F0', ac='#E4472B', ac2='#E4472B', hl='rgba(228,71,43,.30)', wbg='rgba(228,71,43,.10)', cover='giant'),
- 'start':  dict(dbg='#0E3B33', lbg='#F3F8F5', ac='#F5B301', ac2='#F5B301', hl='rgba(245,179,1,.55)', wbg='rgba(245,179,1,.14)', cover='stat'),
- 'life':   dict(dbg='#14204F', lbg='#F4F6FF', ac='#8FB4FF', ac2='#8FB4FF', hl='rgba(58,91,255,.25)', wbg='rgba(58,91,255,.09)', cover='amber', cvbg='#3A5BFF', cvfg='#FFFFFF', cvem='#3A5BFF'),
  'rule':   dict(dbg='#191A1C', lbg='#FBF9F4', ac='#FF4B3A', ac2='#FF4B3A', hl='rgba(255,75,58,.28)', wbg='rgba(255,75,58,.10)', cover='alert'),
 }
 CSS = """
