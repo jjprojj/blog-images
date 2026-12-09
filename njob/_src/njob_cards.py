@@ -81,6 +81,7 @@ em{font-style:normal;color:var(--ac)}
 .cta{font-size:132px;line-height:1.22;font-weight:900;letter-spacing:-.045em;margin-top:auto}
 .btn{margin-top:54px;background:var(--ac);color:var(--ink);border-radius:30px;padding:46px 48px;font-size:60px;font-weight:900;line-height:1.35;display:flex;align-items:center;gap:20px}
 .btn small{display:block;font-size:40px;font-weight:600;margin-top:6px}
+.hint{margin:40px auto 0;border:3px solid var(--ac);border-radius:28px;padding:34px 44px;text-align:center;background:var(--wbg)}.hint b{display:block;font-size:48px;font-weight:900;color:var(--cream);letter-spacing:-.03em}
 .url{margin-top:34px;font-size:44px;font-weight:800;color:var(--cream);text-align:center;letter-spacing:.01em}
 """
 
@@ -117,7 +118,7 @@ def card(c, n, total, tag, th):
         hz = '<div class="hz t"></div><div class="hz b"></div>' if kind == 'alert' else ''
         return '<div class="c dark cv-%s" style="%s">%s%s%s%s</div>' % (kind, V, hz, head(tag, True), mid, sw)
     if t == 'cta':
-        return '<div class="c dark" style="' + V + '">%s<div class="cta">%s</div><div class="btn"><div>%s<small>%s</small></div><span style="margin-left:auto">→</span></div><div class="url">smartmyjob.com</div><div class="ft" style="color:#B8B3A6"><span>프로필 링크로 바로 가기</span><span class="pg" style="color:#B8B3A6">%d / %d</span></div></div>' % (head(tag, True), e(c['hd']), e(c['btn']), e(c.get('btn2', '')), n, total)
+        return '<div class="c dark" style="' + V + '">%s<div class="cta">%s</div><div class="btn"><div>%s<small>%s</small></div><span style="margin-left:auto">→</span></div><div class="url">smartmyjob.com</div><div class="hint"><b>%s</b></div><div class="ft" style="color:#B8B3A6"><span></span><span class="pg" style="color:#B8B3A6">%d / %d</span></div></div>' % (head(tag, True), e(c['hd']), e(c['btn']), e(c.get('btn2', '')), e(c.get('hint', '바로가기 링크는 프로필에 있어요')), n, total)
     body = ''
     if t == 'num':
         body = '<div class="lab">%s</div><div class="big">%s</div><div class="cap">%s</div>' % (e(c['lab']), e(c['big']), e(c['cap']))
