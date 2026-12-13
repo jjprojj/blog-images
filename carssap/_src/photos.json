@@ -17,7 +17,9 @@
  },
  "008": {
   "tags": "engine,garage,repair,dark",
-  "used": []
+  "used": [
+   15
+  ]
  },
  "009": {
   "tags": "street,old-town,night,warm",
@@ -53,7 +55,9 @@
  },
  "017": {
   "tags": "workshop,repair,tools",
-  "used": []
+  "used": [
+   15
+  ]
  },
  "018": {
   "tags": "driving,hand,city-night,dark",
@@ -265,7 +269,9 @@
  },
  "066": {
   "tags": "workshop,lift",
-  "used": []
+  "used": [
+   15
+  ]
  },
  "067": {
   "tags": "cabin,family,tunnel",
@@ -443,7 +449,9 @@
  },
  "107": {
   "tags": "engine,oil,hand,maintenance",
-  "used": []
+  "used": [
+   15
+  ]
  },
  "108": {
   "tags": "field-road,golden,wide,warm",
@@ -473,7 +481,9 @@
  },
  "115": {
   "tags": "tire-change,garage,maintenance",
-  "used": []
+  "used": [
+   15
+  ]
  },
  "116": {
   "tags": "scratch,door,detail,white",
@@ -483,7 +493,9 @@
  },
  "117": {
   "tags": "clipboard,inspection,hand,warm",
-  "used": []
+  "used": [
+   15
+  ]
  },
  "118": {
   "tags": "cul-de-sac,bluehour,cool",
