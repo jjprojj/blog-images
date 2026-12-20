@@ -51,7 +51,9 @@
  },
  "016": {
   "tags": "tire,wet,detail,bw",
-  "used": []
+  "used": [
+   17
+  ]
  },
  "017": {
   "tags": "workshop,repair,tools",
@@ -103,11 +105,15 @@
  },
  "024": {
   "tags": "cobblestone,rain,night",
-  "used": []
+  "used": [
+   20
+  ]
  },
  "025": {
   "tags": "hood,droplets,detail",
-  "used": []
+  "used": [
+   20
+  ]
  },
  "026": {
   "tags": "carwash,night",
@@ -119,7 +125,9 @@
  },
  "029": {
   "tags": "brake,wheel,detail",
-  "used": []
+  "used": [
+   17
+  ]
  },
  "030": {
   "tags": "city,night,sedan",
@@ -171,7 +179,9 @@
  },
  "043": {
   "tags": "tire,detail",
-  "used": []
+  "used": [
+   17
+  ]
  },
  "044": {
   "tags": "key-fob,detail",
@@ -187,7 +197,9 @@
  },
  "047": {
   "tags": "rain,windshield,bokeh",
-  "used": []
+  "used": [
+   20
+  ]
  },
  "048": {
   "tags": "dashboard,dusk",
@@ -243,7 +255,9 @@
  },
  "060": {
   "tags": "brake,detail",
-  "used": []
+  "used": [
+   17
+  ]
  },
  "061": {
   "tags": "parking,frost,cool",
@@ -253,7 +267,9 @@
  },
  "062": {
   "tags": "sunrise,road,windshield",
-  "used": []
+  "used": [
+   20
+  ]
  },
  "063": {
   "tags": "showroom,suv",
@@ -367,11 +383,15 @@
  },
  "087": {
   "tags": "dashboard,day,bright",
-  "used": []
+  "used": [
+   20
+  ]
  },
  "088": {
   "tags": "wheel,studio,bright,detail",
-  "used": []
+  "used": [
+   17
+  ]
  },
  "089": {
   "tags": "coast,highway,day,wide",
@@ -507,7 +527,9 @@
  },
  "120": {
   "tags": "beach,tire-tracks,overcast,cool",
-  "used": []
+  "used": [
+   17
+  ]
  },
  "121": {
   "tags": "key-handoff,hands,bright",
@@ -551,7 +573,9 @@
  },
  "131": {
   "tags": "headlight,droplets,detail,cool",
-  "used": []
+  "used": [
+   20
+  ]
  },
  "132": {
   "tags": "dust,field,pickup,warm",
