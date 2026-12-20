@@ -447,7 +447,9 @@
  },
  "102": {
   "tags": "snow,road,roof-box,winter,cool",
-  "used": []
+  "used": [
+   21
+  ]
  },
  "103": {
   "tags": "highway,dawn,wide,warm",
@@ -497,7 +499,9 @@
  },
  "114": {
   "tags": "snow,road,wide,winter,cool",
-  "used": []
+  "used": [
+   21
+  ]
  },
  "115": {
   "tags": "tire-change,garage,maintenance",

@@ -4,6 +4,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from art import *
 import cards as C, cards2 as V
+import illus5 as X
+from illus5 import ill
+ONLY = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else None
 OUT = sys.argv[1]
 cars = {c['id']: c for c in json.load(open('/tmp/w/cars.json'))['cars']}
 V._O = json.load(open(os.path.join(HERE, 'outlines.json')))
@@ -50,9 +53,9 @@ L = '카쌉 · 차 실용 정보'
 plans[17] = dict(
  cover=V.photo2(P + '016.jpg', L, '타이어 마모', '타이어 홈<br><em>얼마나 남으면</em><br>바꿔야 할까?', '매뉴얼에 나온 기준을 확인해 봤어요', '넘겨서 확인'),
  mid=[
-  V.steps2(P + '043.jpg', 2, '1단계 · 어디서 볼까', '마모는<br><em>이 표시</em>로 봐요', ['홈 안의 <em>표시밴드</em>를 봐요', '닳으면 <em>밴드가 드러나요</em>', '보이면 <em>교체</em>해요'], '현대 오너스 매뉴얼 안내'),
-  V.steps2(P + '088.jpg', 3, '2단계 · 남은 홈 깊이', '홈 깊이<br><em>기준 숫자</em>', ['일반도로 <em>1.6mm</em> 이하', '고속도로 <em>2.4mm</em> 이하', '<em>여러 곳</em> 재 보세요'], '현대 매뉴얼 · 차종마다 달라요'),
-  V.steps2(P + '120.jpg', 4, '3단계 · 이런 모양이면', '이런 모습은<br><em>바로 점검</em>', ['<em>한쪽만 닳으면</em> 바로 교체', '<em>돌출부</em>가 있으면 교체', '<em>컵 모양 마모</em>는 점검'], '현대 매뉴얼 · 콘티넨탈 안내'),
+  ill(2, '1단계 · 어디서 볼까', '마모는<br><span class="y">홈 안 표시</span>로 봐요', X.tread_bands(), ['홈 바닥에 작은 턱(표시밴드)이 있어요', '닳아서 밴드가 드러나면 교체해요'], '현대 오너스 매뉴얼 안내 · 차종마다 달라요'),
+  ill(3, '2단계 · 남은 홈 깊이', '홈 깊이<br><span class="y">기준 숫자</span>', X.depth_gauge(), ['<span class="y">여러 곳</span>을 재 보세요'], '현대 매뉴얼 안내 · 차종마다 달라요'),
+  ill(4, '3단계 · 닳은 모양', '이런 모양은<br><span class="y">바로 점검</span>', X.wear_patterns(), ['한쪽만 닳으면 교체, 가운데만 닳으면 공기압을 확인해요'], '현대 오너스 매뉴얼 안내 · 차종마다 달라요'),
   V.steps2(P + '029.jpg', 5, 'TIP · 정비소에서', '이렇게 <em>물어보세요</em>', ['"홈 깊이가 <em>몇 mm</em>예요?"', '"<em>편마모</em>는 없나요?"', '"<em>꼭 지금</em> 교체해야 하나요?"'], '차종마다 달라요. 사용설명서 확인'),
   V.photo2(P + '060.jpg', L, '꼭 알아 두세요', '닳은 타이어는<br><em class="no">제동력</em>이 떨어져요', '완전히 마모되면 브레이크, 조향, 구동력이 낮아진다고 안내해요', '현대 오너스 매뉴얼 안내 · 2026년 12월 확인', False)],
  quiz=closer('레인지로버와 미니 쿠퍼<br>길이 차이는 <span class="y">몇 cm?</span>', V.vs_art(D('landrover-range-rover'), D('mini-cooper'), '레인지로버', '쿠퍼'), '? cm', '카쌉에 있는 차 중에서'))
@@ -83,25 +86,25 @@ plans[19] = dict(
 plans[20] = dict(
  cover=V.photo2(P + '047.jpg', L, '와이퍼 교체', '와이퍼<br><em>몇 개월마다</em><br>갈아야 할까?', '매뉴얼에는 개월 수가 없어요', '넘겨서 확인'),
  mid=[
-  V.steps2(P + '062.jpg', 2, '1단계 · 먼저 알기', '교체 시기는<br><em>상태</em>로 봐요', ['<em>개월 수</em>는 안 나와 있어요', '<em>닦이는 상태</em>로 판단해요', '선이 남으면 <em>점검</em>해요'], '현대·기아 오너스 매뉴얼 기준'),
-  V.steps2(P + '024.jpg', 3, '2단계 · 이럴 때 바꿔요', '이런 증상이<br><em>있다면</em>', ['유리에 <em>선이 남아요</em>', '<em>소음·떨림</em>이 있어요', '블레이드가 <em>휘었어요</em>'], '기아 오너스 매뉴얼 교체 기준'),
-  V.steps2(P + '087.jpg', 4, '3단계 · 먼저 닦아 보세요', '바꾸기 전에<br><em>이것부터</em>', ['<em>물</em> 뿌리고 헝겊으로 닦아요', '<em>비눗물</em>은 쓰지 않아요', '<em>휘발유·시너</em>도 안 돼요'], '현대 오너스 매뉴얼 안내'),
+  ill(2, '1단계 · 먼저 알기', '교체 시기는<br><span class="y">닦이는 상태</span>로 봐요', X.wiper_view(), ['개월 수는 안 나와 있어요', '줄이 남으면 점검해요'], '현대·기아 오너스 매뉴얼 기준'),
+  ill(3, '2단계 · 이럴 때 바꿔요', '이런 증상이<br><span class="y">있다면</span>', X.wiper_symptoms(), [], '기아 오너스 매뉴얼 교체 기준'),
+  ill(4, '3단계 · 먼저 닦아 보세요', '바꾸기 전에<br><span class="y">이것부터</span>', X.wiper_clean(), [], '현대 오너스 매뉴얼 안내'),
   V.photo2(P + '025.jpg', L, '겨울에는', '언 유리에서<br><em class="no">와이퍼부터</em> 켜지 마세요', '유리와 블레이드가 얼었다면 <em class="no">완전히 녹인 뒤</em>에 써요', '현대·기아 오너스 매뉴얼 안내 · 2026년 12월 확인', False),
   V.steps2(P + '131.jpg', 6, 'TIP · 정비소에서', '이렇게 <em>물어보세요</em>', ['"지금 <em>상태</em>가 어때요?"', '"우리 차 <em>규격</em>이 뭐예요?"', '"<em>교체 공임</em>은 얼마예요?"'], '차종마다 규격이 달라요. 사용설명서 확인')],
  quiz=closer('무쏘와 아반떼<br>지붕 높이 차이는?', tall_d(D('kgm-musso'), D('hyundai-avante'), '무쏘', '아반떼'), '? cm', '같은 땅 위에 세워 보면'))
-# 21 토 12/26 코나 vs 셀토스
-A, B = D('hyundai-kona'), D('kia-seltos')
-fa = man(KM / 13.6 * FUEL); fb = man(KM / 12.5 * FUEL)
-pa, pb = 2393, 2512
+# 21 토 12/26 실용 타이어 공기압 (2026-12-20 크기 비교에서 실용으로 변경)
 plans[21] = dict(
- cover=V.cover_vs(A, B, '코나', '셀토스', '코나와 셀토스<br><em>누가 더 클까?</em>', '겹쳐 보면 달라요. 어디가 얼마나?', []),
- mid=cmp_cards(A, B, '코나', '셀토스', ('길이는 셀토스가<br><span class="b">8cm</span> 더 길어요', '노란 부분이 길이 차이예요'), ('높이는 셀토스가<br><span class="b">2cm</span> 더 높아요', '점선이 지붕 높이예요')) + [
-  V.tip_card(0, '바퀴 간격은<br>셀토스가<br><span class="y">3cm</span> 더 길어요', wb2(A, B, '코나', '셀토스'), ['코나 2,660mm, 셀토스 2,690mm예요', '보통 뒷좌석 무릎 공간은 바퀴 간격과 관계가 커요']),
-  bars_card(5, f'1년 연료비는<br><span class="b">{fb - fa}만 원</span> 차이', f'연 15,000km, 휘발유 {FUEL:,}원/L 기준 · 코나 가솔린 2.0, 셀토스 가솔린 1.6 터보', (fa, fb, f'{fa}만', f'{fb}만', '코나', '셀토스')),
-  bars_card(6, f'시작가는<br><span class="b">{pb - pa}만 원</span> 차이', '각 차 가장 낮은 가솔린 등급 기준 · 카쌉 데이터 2026년 11월', (pa, pb, f'{pa:,}만', f'{pb:,}만', '코나', '셀토스'))],
+ cover=V.photo2(P + '102.jpg', L, '타이어 공기압', '타이어 공기압<br><em>어디서 어떻게</em><br>확인할까?', '겨울엔 더 자주 확인해요', '넘겨서 확인'),
+ mid=[
+  ill(2, '1단계 · 어디에 있나', '기준 숫자는<br><span class="y">운전석 옆</span>에 있어요', X.label_place(), ['라벨에 적힌 숫자가 내 차 기준이에요', '현대차는 「타이어 및 휠」에도 나와요'], '기아 오너스 매뉴얼 안내 · 차종마다 달라요'),
+  ill(3, '2단계 · 언제 재나', '공기압은<br><span class="y">차가울 때</span> 재요', X.cold_rules(), ['달린 직후에 맞추면 오히려 부족해져요'], '현대 오너스 매뉴얼 안내'),
+  ill(4, '3단계 · 왜 중요한가', '숫자가 다르면<br><span class="y">이렇게 돼요</span>', X.tire_profiles(), [], '현대 오너스 매뉴얼 안내'),
+  ill(5, '겨울에는', '추운 날엔<br><span class="y">경고등</span>이 켜질 수 있어요', X.tpms_cold(), ['기온에 따라 공기압이 낮아지는 것이고 고장이 아니에요', '켜지면 공기압을 확인하고 맞춰요'], '현대 오너스 매뉴얼 안내 · 2026년 12월 확인'),
+  V.steps2(P + '114.jpg', 6, 'TIP · 이렇게 확인해요', '이 순서로<br><em>확인</em>해요', ['문 쪽 <em>라벨</em>의 숫자를 봐요', '<em>차가울 때</em> 네 바퀴를 재요', '부족하면 <em>채워서</em> 맞춰요'], '차종마다 달라요. 사용설명서 확인')],
  quiz=closer('G클래스와 911<br>지붕 높이 차이는?', tall_d(D('benz-g-class'), D('porsche-911'), 'G클래스', '911'), '? cm', '같은 땅 위에 세워 보면'))
 os.makedirs(OUT, exist_ok=True)
 for n, pl in plans.items():
+    if ONLY and n not in ONLY: continue
     mid = [re.sub(r'>(\d)/\d<', lambda m, i=i: f'>{i + 2}/7<', c) for i, c in enumerate(pl['mid'])]
     assert len(mid) == 5, (n, len(mid))
     cards = [pl['cover']] + mid + [pl['quiz']]
