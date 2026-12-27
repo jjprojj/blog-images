@@ -19,13 +19,13 @@ h2{font-size:70px;line-height:1.25;font-weight:900;letter-spacing:-.035em}
 .note{font-size:34px;line-height:1.45;opacity:.7;font-weight:500}
 b.r{color:#e24a2e}
 /* chat */
-.chat{background:#b9cde0;color:#17202b}
+.chat{background:#ded3e6;color:#17202b}
 .who{display:flex;gap:24px;align-items:flex-start}
-.av{flex:0 0 128px;height:128px;border-radius:52px;background:#33475c;color:#fff;font-size:40px;font-weight:800;display:grid;place-items:center}
+.av{flex:0 0 128px;height:128px;border-radius:52px;background:#4a3d57;color:#fff;font-size:40px;font-weight:800;display:grid;place-items:center}
 .bb{background:#fff;border-radius:40px;padding:36px 44px;font-size:50px;font-weight:700;line-height:1.45;max-width:780px}
 .me{align-self:flex-end;background:#ffd93d;border-radius:40px;padding:34px 46px;font-size:48px;font-weight:800;line-height:1.4;max-width:800px}
 .input{background:#fff;border-radius:60px;padding:34px 46px;font-size:36px;color:#8a96a3;margin-bottom:24px}
-.chip{align-self:flex-start;background:#33475c;color:#fff;border-radius:99px;padding:8px 26px;font-size:30px;font-weight:700}
+.chip{align-self:flex-start;background:#4a3d57;color:#fff;border-radius:99px;padding:8px 26px;font-size:30px;font-weight:700}
 /* receipt */
 .rc{background:#1c2430;color:#fff}
 .paper{background:#fbfaf6;color:#1b1b1b;padding:54px 56px 80px;clip-path:polygon(0 0,100%% 0,100%% calc(100%% - 30px),95%% 100%%,90%% calc(100%% - 30px),85%% 100%%,80%% calc(100%% - 30px),75%% 100%%,70%% calc(100%% - 30px),65%% 100%%,60%% calc(100%% - 30px),55%% 100%%,50%% calc(100%% - 30px),45%% 100%%,40%% calc(100%% - 30px),35%% 100%%,30%% calc(100%% - 30px),25%% 100%%,20%% calc(100%% - 30px),15%% 100%%,10%% calc(100%% - 30px),5%% 100%%,0 calc(100%% - 30px))}
@@ -102,15 +102,15 @@ POSTS = {
     (me('부업 시작하려는데<br>뭐부터 봐야 해?') + info('회사 <b class="r">취업규칙과 근로계약서</b>부터 열어요') + info('겸업(다른 일) 조항 문구를 찾아요') + '<p class="note">회사마다 규정이 달라요.</p>', ''),
     (me('조항이 있으면<br>못 하는 거야?') + info('두 종류가 있어요') + info('<b class="r">금지형</b><br>겸업 자체를 막아요. 예외가 있는지 봐요') + info('<b class="r">허가·신고형</b><br>알리면 할 수 있어요. 절차를 확인해요'), ''),
     (me('말하기 전에<br>뭘 적어 둘까?') + info('① 어떤 일인지<br>② 언제 하는지<br>③ 언제부터 얼마나<br>④ 본업과 겹치거나 회사 자원을 쓰는지') + info('신청 방법과 <b class="r">담당 부서</b>도 확인해요'), ''),
-    ('<span class="chip">허가·신고형일 때 말 꺼내는 예시</span>' + me('팀장님, 퇴근 뒤에 하려는 일이 있어요. 회사 규정상 어떤 절차가 필요한지 여쭤봐도 될까요?') + info('받은 답은 <b class="r">글로 남겨</b> 두세요.<br>애매하면 인사 담당자에게 문서로 물어봐요') + '<p class="note">일반적인 정보이며 법률 상담이 아니에요.</p>', ''),
+    ('<span class="chip">허가·신고형일 때 말 꺼내는 예시</span>' + me('팀장님, 퇴근 뒤에 하려는 일이 있어요. 회사 규정상 어떤 절차가 필요한지 여쭤봐도 될까요?') + info('받은 답은 <b class="r">글로 남겨</b> 두세요.<br>애매하면 인사 담당자에게 문서로 물어봐요') + '<p class="note">2026년 12월 기준 · 일반적인 정보이며 법률 상담이 아니에요.</p>', ''),
     ('<h2>저장해 두는<br>말하기 전 체크</h2>' + checks(['취업규칙·근로계약서의 겸업 조항', '금지형인지 허가·신고형인지', '일·시간·기간·겹치는 점 메모', '답을 글로 남기기']) +
-     '<div class="link">내 부업이 걸릴지 궁금하면<br>프로필 링크 · 겸업금지 위반 위험도 체크</div>', ''),
+     '<div class="link">내 부업이 걸릴지 궁금하면<br>겸업금지 위반 위험도 체크<br>바로가기 링크는 프로필에 있어요</div>', ''),
 ]),
 15: ('rc', '통장 영수증 · 1화', [
     ('<h1>2026년에 번<br>부업 소득,<br>건보료엔 언제?</h1><div class="paper"><div class="ph">영 수 증</div><div class="hr"></div>' + ln('번 해', '2026년') + ln('소득 종류', '월급 말고') + ln('반영되는 달', '<span class="circ">?</span>') + '</div>', SWIPE),
-    (rc('따로 붙는 선', '<div class="ph">월급 말고 번 돈 (연)</div><div class="hr"></div><div class="ph" style="font-size:150px">2,000<span style="font-size:70px">만 원</span></div><div class="hr"></div><p class="pt">이자·배당·사업·근로·연금·기타소득을 합쳐 이 선을 <b class="r">넘으면</b> 직장가입자가 건보료를 따로 내요. 비과세 소득은 빼요.</p>'), '국민건강보험법 시행령 제41조'),
-    (rc('언제 소득으로<br>계산할까?', ln('2027년 1~10월', '2025년 소득') + ln('<b class="r">2027년 11~12월</b>', '<b class="r">2026년 소득</b>') + ln('<b class="r">2028년 1~10월</b>', '<b class="r">2026년 소득</b>') + '<div class="hr"></div><p class="pt" style="font-size:34px;color:#666">연금소득은 기준 연도가 달라요.</p>'), '국민건강보험법 시행령 제41조'),
-    (rc('월급 건보료와<br>다른 점', ln('월급 건보료', '월급 기준', '회사와 함께 내요') + '<div class="hr"></div>' + ln('따로 붙는 건보료', '월급 말고 소득', '직장가입자가 내요') + '<div class="hr"></div>' + ln('2027년 보험료율', '7.19%', '2026년과 같아요')), '국민건강보험법 제76조 · 정책브리핑'),
+    (rc('따로 붙는 선', '<div class="ph">월급 말고 번 돈 (연)</div><div class="hr"></div><div class="ph" style="font-size:150px">2,000<span style="font-size:70px">만 원</span></div><div class="hr"></div><p class="pt">이자·배당·사업·근로·연금·기타소득을 합쳐 이 선을 <b class="r">넘으면</b> 직장가입자가 건보료를 따로 내요. 비과세 소득은 빼요.</p>'), '국민건강보험법 시행령 제41조 · 2026년 12월 기준'),
+    (rc('언제 소득으로<br>계산할까?', ln('2027년 1~10월', '2025년 소득') + ln('<b class="r">2027년 11~12월</b>', '<b class="r">2026년 소득</b>') + ln('<b class="r">2028년 1~10월</b>', '<b class="r">2026년 소득</b>') + '<div class="hr"></div><p class="pt" style="font-size:34px;color:#666">연금소득은 기준 연도가 달라요.</p>'), '국민건강보험법 시행령 제41조 · 2026년 12월 기준'),
+    (rc('월급 건보료와<br>다른 점', ln('월급 건보료', '월급 기준', '회사와 함께 내요') + '<div class="hr"></div>' + ln('따로 붙는 건보료', '월급 말고 소득', '직장가입자가 내요') + '<div class="hr"></div>' + ln('2027년 보험료율', '7.19%', '2026년과 같아요')), '국민건강보험법 제76조 · 정책브리핑 · 2026년 12월 기준'),
     (rc('빈칸에 내 숫자를<br>넣어 볼까?', ln('부업 소득', '______') + ln('따로 내는 건보료', '<span class="circ">?</span>') + '<div class="hr"></div><p class="pt" style="text-align:center">투잡 건강보험료 계산기<br>바로가기 링크는 프로필에 있어요</p>') + '<p class="note">소득 종류마다 반영 방식이 다를 수 있어요. 고지서와 공단 안내로 확인해 주세요. 세무 상담이 아니에요.</p>', ''),
 ]),
 14: ('cal', '세 칸 체크 · 1화', [
@@ -118,7 +118,7 @@ POSTS = {
     ('<h2>이 세 날만 적어요</h2>' + day('15', '간소화 서비스 열림', '조회해서 빠진 자료 찾기') + day('17', '의료비 신고 마감', '안 뜨는 의료비는 15~17일 신고센터에') + day('19', '일괄제공 동의 마감', '회사가 일괄제공을 쓸 때') , '국세청 2026년 12월 안내'),
     ('<h2>간소화에 안 뜨면<br>끝이 아니에요</h2>' + checks(['조회해서 <b class="r">빠진 것</b>을 찾기', '발급기관에서 증빙 받기<br><span style="font-size:34px;font-weight:500;color:#666">학원비는 교육비납입증명서 (공제 대상 수강료만)</span>', '회사에 따로 제출하기']), '정책브리핑 2026년 12월 16일 안내'),
     ('<h2>저장해 두는<br>세 칸 체크</h2>' + checks(['12월 31일: 올해 공제분은 이날까지', '1월 15일: 간소화 조회<br>(의료비 신고 15~17일)', '1월 19일: 일괄제공 동의']) +
-     '<div class="link">회사가 두 곳이면<br>프로필 링크 · 이중근로 연말정산 계산기</div><p class="note" style="text-align:center">일반적인 정보이며 세무 상담이 아니에요.</p>', ''),
+     '<div class="link">회사가 두 곳이면<br>이중근로 연말정산 계산기<br>바로가기 링크는 프로필에 있어요</div><p class="note" style="text-align:center">일반적인 정보이며 세무 상담이 아니에요.</p>', ''),
 ]),
 13: ('bd', '부업 기본', [
     ('<h1>사원증이 두 개면<br>4대보험도<br><span class="y">두 번 들까?</span></h1>' + ids(), SWIPE),
